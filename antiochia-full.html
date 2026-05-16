@@ -1,0 +1,2157 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antiochia Event Catering – Bern</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0D0D0D;
+  --ink2: #1A1A1A;
+  --ink3: #2C2C2C;
+  --cream: #FAF7F2;
+  --cream2: #F0EBE2;
+  --cream3: #E5DDD1;
+  --gold: #B8925A;
+  --gold2: #D4AD7A;
+  --gold3: #8A6B3F;
+  --muted: #6B6259;
+  --muted2: #9A8E84;
+  --white: #FFFFFF;
+  --section-pad: 120px;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; font-size:16px; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ─── PAGE SYSTEM ─── */
+.page { display:none; min-height:100vh; }
+.page.active { display:block; }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(40px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity:0; } to { opacity:1; }
+}
+@keyframes lineGrow {
+  from { width:0; } to { width:100%; }
+}
+@keyframes slideRight {
+  from { transform:translateX(-60px); opacity:0; }
+  to   { transform:translateX(0);     opacity:1; }
+}
+@keyframes scaleIn {
+  from { transform:scale(1.08); opacity:0; }
+  to   { transform:scale(1);    opacity:1; }
+}
+@keyframes float {
+  0%,100% { transform:translateY(0); }
+  50%      { transform:translateY(-12px); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+.anim-fadeUp   { animation: fadeUp   0.8s cubic-bezier(.22,.68,0,1.2) both; }
+.anim-fadeIn   { animation: fadeIn   0.7s ease both; }
+.anim-slide    { animation: slideRight 0.8s cubic-bezier(.22,.68,0,1.2) both; }
+.d1 { animation-delay:.1s; }
+.d2 { animation-delay:.25s; }
+.d3 { animation-delay:.4s; }
+.d4 { animation-delay:.55s; }
+.d5 { animation-delay:.7s; }
+
+/* ─── TYPOGRAPHY ─── */
+h1,h2,h3,h4 { font-family:'Playfair Display', serif; font-weight:400; line-height:1.15; }
+h1 { font-size: clamp(48px,7vw,92px); }
+h2 { font-size: clamp(34px,4.5vw,58px); }
+h3 { font-size: clamp(22px,2.5vw,30px); }
+h4 { font-size: 20px; }
+
+.label-tag {
+  display: inline-flex; align-items:center; gap:12px;
+  font-size:11px; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--gold); font-family:'Outfit',sans-serif; font-weight:500;
+}
+.label-tag::before { content:''; width:40px; height:1px; background:var(--gold); }
+
+/* ─── NAV ─── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  height:72px;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 56px;
+  background:rgba(250,247,242,0.94);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(184,146,90,0.15);
+  transition:all .3s;
+}
+nav.scrolled {
+  height:60px;
+  background:rgba(250,247,242,0.98);
+  box-shadow:0 2px 24px rgba(0,0,0,0.06);
+}
+.nav-logo {
+  font-family:'Playfair Display',serif; font-size:20px;
+  color:var(--ink); text-decoration:none; letter-spacing:.04em;
+  cursor:pointer;
+}
+.nav-logo span { color:var(--gold); margin:0 4px; }
+.nav-logo small {
+  display:block; font-family:'Outfit',sans-serif;
+  font-size:9px; letter-spacing:.25em; text-transform:uppercase;
+  color:var(--muted); font-weight:500; margin-top:1px;
+}
+.nav-links { display:flex; align-items:center; gap:8px; list-style:none; }
+.nav-links li a, .nav-links li button {
+  background:none; border:none; cursor:pointer;
+  font-family:'Outfit',sans-serif; font-size:13px;
+  letter-spacing:.06em; text-transform:uppercase; font-weight:500;
+  color:var(--muted); text-decoration:none; padding:8px 14px;
+  transition:color .2s; position:relative;
+}
+.nav-links li a:hover, .nav-links li button:hover { color:var(--gold); }
+.nav-links li a.active { color:var(--ink); }
+.nav-cta-btn {
+  background:var(--ink) !important; color:var(--cream) !important;
+  padding:10px 24px !important; font-size:12px !important;
+  letter-spacing:.1em !important;
+  transition:background .25s !important;
+}
+.nav-cta-btn:hover { background:var(--gold) !important; }
+.nav-lang {
+  display:flex; gap:4px; margin-left:16px;
+  font-size:11px; letter-spacing:.1em;
+}
+.nav-lang button {
+  background:none; border:none; cursor:pointer;
+  font-family:'Outfit',sans-serif; font-size:11px;
+  color:var(--muted2); padding:4px 6px; letter-spacing:.1em;
+  text-transform:uppercase; transition:color .2s;
+}
+.nav-lang button.active { color:var(--gold); font-weight:600; }
+
+/* ─── HERO ─── */
+.hero {
+  position:relative; height:100vh; min-height:700px;
+  display:flex; align-items:flex-end;
+  overflow:hidden;
+}
+.hero-bg {
+  position:absolute; inset:0;
+  background-image:url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1800&q=85&auto=format&fit=crop');
+  background-size:cover; background-position:center 30%;
+  animation:scaleIn 1.4s cubic-bezier(.22,.68,0,1.2) both;
+}
+.hero-overlay {
+  position:absolute; inset:0;
+  background: linear-gradient(
+    to bottom,
+    rgba(13,13,13,0.15) 0%,
+    rgba(13,13,13,0.3) 40%,
+    rgba(13,13,13,0.75) 80%,
+    rgba(13,13,13,0.92) 100%
+  );
+}
+.hero-content {
+  position:relative; z-index:2;
+  padding:0 56px 80px;
+  max-width:900px;
+}
+.hero-tag { color:var(--gold2); margin-bottom:20px; }
+.hero-tag::before { background:var(--gold2); }
+.hero h1 {
+  color:var(--white); font-weight:400;
+  margin-bottom:24px; line-height:1.08;
+}
+.hero h1 em { font-style:italic; color:var(--gold2); }
+.hero-sub {
+  color:rgba(255,255,255,0.72); font-size:17px;
+  max-width:580px; line-height:1.8; margin-bottom:44px;
+}
+.hero-btns { display:flex; gap:16px; flex-wrap:wrap; }
+.btn-primary {
+  display:inline-flex; align-items:center; gap:10px;
+  background:var(--gold); color:var(--white);
+  padding:17px 36px; font-family:'Outfit',sans-serif;
+  font-size:13px; letter-spacing:.1em; text-transform:uppercase;
+  font-weight:500; text-decoration:none; border:none; cursor:pointer;
+  transition:background .25s, transform .2s;
+}
+.btn-primary:hover { background:var(--gold3); transform:translateY(-2px); }
+.btn-outline {
+  display:inline-flex; align-items:center; gap:10px;
+  background:transparent; color:var(--white);
+  padding:16px 36px; border:1px solid rgba(255,255,255,0.5);
+  font-family:'Outfit',sans-serif; font-size:13px;
+  letter-spacing:.1em; text-transform:uppercase;
+  font-weight:500; text-decoration:none; cursor:pointer;
+  transition:all .25s;
+}
+.btn-outline:hover { border-color:var(--gold2); color:var(--gold2); transform:translateY(-2px); }
+.hero-scroll {
+  position:absolute; right:56px; bottom:80px; z-index:2;
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+  color:rgba(255,255,255,0.5); font-size:10px;
+  letter-spacing:.2em; text-transform:uppercase;
+}
+.hero-scroll-line {
+  width:1px; height:60px;
+  background:linear-gradient(to bottom, transparent, rgba(184,146,90,.7));
+  animation:float 2.5s ease-in-out infinite;
+}
+.hero-stats {
+  position:absolute; right:56px; top:50%;
+  transform:translateY(-50%); z-index:2;
+  display:flex; flex-direction:column; gap:28px; align-items:flex-end;
+}
+.hero-stat-item { text-align:right; }
+.hero-stat-num {
+  font-family:'Playfair Display',serif;
+  font-size:36px; color:var(--white); line-height:1;
+}
+.hero-stat-label {
+  font-size:10px; letter-spacing:.15em; text-transform:uppercase;
+  color:rgba(255,255,255,0.45);
+}
+
+/* ─── SECTION BASE ─── */
+.section { padding:var(--section-pad) 56px; }
+.section-header { margin-bottom:64px; }
+.section-header h2 { margin-top:14px; margin-bottom:16px; }
+.section-header p { color:var(--muted); font-size:17px; max-width:560px; line-height:1.75; }
+
+/* ─── INTRO STRIP ─── */
+.intro-strip {
+  background:var(--ink2);
+  padding:48px 56px;
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:0;
+  border-top:3px solid var(--gold);
+}
+.intro-item {
+  padding:0 40px;
+  border-right:1px solid rgba(255,255,255,0.07);
+  display:flex; align-items:center; gap:16px;
+}
+.intro-item:first-child { padding-left:0; }
+.intro-item:last-child { border-right:none; }
+.intro-icon {
+  width:44px; height:44px; flex-shrink:0;
+  border:1px solid var(--gold); display:flex; align-items:center;
+  justify-content:center; color:var(--gold); font-size:18px;
+  font-family:'Playfair Display',serif;
+}
+.intro-item-text strong {
+  display:block; font-family:'Outfit',sans-serif;
+  font-size:13px; color:var(--cream); letter-spacing:.06em;
+  text-transform:uppercase; font-weight:500;
+}
+.intro-item-text span {
+  font-size:12px; color:rgba(250,247,242,0.4);
+}
+
+/* ─── SERVICES OVERVIEW ─── */
+.services-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:2px; background:var(--cream3);
+  border:2px solid var(--cream3);
+}
+.service-card {
+  background:var(--cream); padding:56px 44px;
+  position:relative; overflow:hidden;
+  transition:background .3s;
+  cursor:pointer;
+}
+.service-card::before {
+  content:''; position:absolute; bottom:0; left:0;
+  width:0; height:3px; background:var(--gold);
+  transition:width .4s cubic-bezier(.22,.68,0,1.2);
+}
+.service-card:hover::before { width:100%; }
+.service-card:hover { background:var(--white); }
+.service-card-img {
+  width:100%; aspect-ratio:16/10; object-fit:cover;
+  margin-bottom:28px;
+  transition:transform .5s;
+}
+.service-card:hover .service-card-img { transform:scale(1.03); }
+.service-card-overflow { overflow:hidden; margin-bottom:28px; }
+.service-num {
+  font-family:'Playfair Display',serif; font-size:56px;
+  font-weight:400; color:rgba(184,146,90,0.15); line-height:1;
+  margin-bottom:16px; display:block;
+}
+.service-card h3 { margin-bottom:12px; font-size:24px; }
+.service-card p { font-size:14px; color:var(--muted); line-height:1.75; margin-bottom:20px; }
+.service-link {
+  font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--gold); font-weight:500; text-decoration:none;
+  display:inline-flex; align-items:center; gap:8px;
+  background:none; border:none; cursor:pointer; font-family:'Outfit',sans-serif;
+  transition:gap .2s;
+}
+.service-link:hover { gap:14px; }
+.service-card.featured {
+  background:var(--ink2); grid-column:span 1;
+}
+.service-card.featured h3, .service-card.featured .service-num { color:var(--cream); }
+.service-card.featured p { color:rgba(250,247,242,0.5); }
+.service-card.featured .service-link { color:var(--gold2); }
+.service-card.featured:hover { background:var(--ink3); }
+
+/* ─── SPLIT SECTION ─── */
+.split { display:grid; grid-template-columns:1fr 1fr; gap:0; }
+.split-img { position:relative; overflow:hidden; min-height:600px; }
+.split-img img {
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; transition:transform .6s;
+}
+.split:hover .split-img img { transform:scale(1.04); }
+.split-img-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(135deg, rgba(184,146,90,0.2) 0%, transparent 60%);
+}
+.split-content {
+  background:var(--cream2); padding:80px 64px;
+  display:flex; flex-direction:column; justify-content:center;
+}
+.split-content.dark { background:var(--ink2); }
+.split-content.dark h2, .split-content.dark h3,
+.split-content.dark .label-tag { color:var(--cream); }
+.split-content.dark .label-tag::before { background:var(--gold2); }
+.split-content.dark .label-tag { color:var(--gold2); }
+.split-content.dark p { color:rgba(250,247,242,0.55); }
+.split-content h2 { margin:14px 0 20px; }
+.split-content p { font-size:16px; color:var(--muted); line-height:1.8; margin-bottom:32px; }
+
+.feature-list { list-style:none; margin:28px 0 36px; display:flex; flex-direction:column; gap:14px; }
+.feature-list li {
+  display:flex; align-items:flex-start; gap:14px;
+  font-size:15px; color:var(--muted); line-height:1.5;
+}
+.feature-list li::before {
+  content:''; width:24px; height:1px; background:var(--gold);
+  flex-shrink:0; margin-top:10px;
+}
+.feature-list.light li { color:rgba(250,247,242,0.65); }
+.feature-list.light li::before { background:var(--gold2); }
+
+/* ─── CATERING SHOWCASE ─── */
+.catering-showcase {
+  display:grid; grid-template-columns:1.2fr 1fr 1fr;
+  grid-template-rows:auto auto;
+  gap:3px; background:var(--cream3);
+}
+.catering-tile {
+  position:relative; overflow:hidden; min-height:300px;
+  cursor:pointer;
+}
+.catering-tile img {
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; transition:transform .5s;
+}
+.catering-tile:hover img { transform:scale(1.06); }
+.catering-tile-label {
+  position:absolute; bottom:0; left:0; right:0;
+  padding:24px;
+  background:linear-gradient(to top, rgba(13,13,13,0.8), transparent);
+  color:var(--white); font-size:13px; letter-spacing:.1em;
+  text-transform:uppercase; font-weight:500;
+}
+.catering-tile.tall { grid-row:span 2; min-height:603px; }
+.catering-info {
+  background:var(--gold); padding:40px;
+  display:flex; flex-direction:column; justify-content:center;
+  min-height:300px;
+}
+.catering-info h3 { color:var(--white); margin-bottom:12px; }
+.catering-info p { color:rgba(255,255,255,0.8); font-size:14px; line-height:1.7; }
+
+/* ─── STREET FOOD ─── */
+.streetfood-section { background:var(--ink); color:var(--cream); }
+.streetfood-section .section-header p { color:rgba(250,247,242,0.5); }
+.streetfood-grid {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:3px;
+  background:rgba(255,255,255,0.04);
+}
+.sf-card {
+  padding:40px 32px; border:1px solid rgba(255,255,255,0.05);
+  transition:background .3s;
+}
+.sf-card:hover { background:rgba(184,146,90,0.08); }
+.sf-card-icon {
+  width:48px; height:48px; border:1px solid var(--gold3);
+  display:flex; align-items:center; justify-content:center;
+  margin-bottom:20px; font-family:'Playfair Display',serif;
+  font-size:22px; color:var(--gold);
+}
+.sf-card h4 { color:var(--cream); margin-bottom:10px; font-size:18px; }
+.sf-card p { font-size:13px; color:rgba(250,247,242,0.45); line-height:1.7; }
+
+/* ─── PHOTO MOSAIC ─── */
+.mosaic {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  grid-template-rows:320px 320px;
+  gap:4px;
+}
+.mosaic-item { overflow:hidden; position:relative; }
+.mosaic-item img {
+  width:100%; height:100%; object-fit:cover;
+  transition:transform .6s cubic-bezier(.22,.68,0,1.2);
+}
+.mosaic-item:hover img { transform:scale(1.07); }
+.mosaic-item.tall { grid-row:span 2; }
+.mosaic-overlay {
+  position:absolute; inset:0;
+  background:rgba(184,146,90,0); transition:background .3s;
+  display:flex; align-items:center; justify-content:center;
+}
+.mosaic-item:hover .mosaic-overlay { background:rgba(184,146,90,0.12); }
+
+/* ─── WHY US ─── */
+.why-section { background:var(--cream2); }
+.why-grid {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:2px;
+  background:var(--cream3); border:2px solid var(--cream3);
+}
+.why-card {
+  background:var(--cream); padding:48px 40px;
+  transition:background .25s;
+}
+.why-card:hover { background:var(--white); }
+.why-num {
+  font-family:'Playfair Display',serif; font-size:48px;
+  color:rgba(184,146,90,0.2); line-height:1; margin-bottom:20px;
+}
+.why-card h4 { font-size:19px; margin-bottom:10px; }
+.why-card p { font-size:14px; color:var(--muted); line-height:1.75; }
+
+/* ─── HOW IT WORKS ─── */
+.how-section { background:var(--ink2); color:var(--cream); }
+.how-section .label-tag { color:var(--gold2); }
+.how-section .label-tag::before { background:var(--gold2); }
+.how-steps {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:0; margin-top:64px; position:relative;
+}
+.how-steps::before {
+  content:''; position:absolute;
+  top:32px; left:calc(100%/6); right:calc(100%/6);
+  height:1px; background:rgba(184,146,90,0.25);
+}
+.how-step { padding:0 40px; text-align:center; }
+.how-dot {
+  width:64px; height:64px; border-radius:50%;
+  border:1px solid rgba(184,146,90,0.4);
+  display:flex; align-items:center; justify-content:center;
+  margin:0 auto 28px;
+  font-family:'Playfair Display',serif; font-size:24px;
+  color:var(--gold2); background:var(--ink2);
+  position:relative; z-index:1;
+  transition:all .3s;
+}
+.how-step:hover .how-dot {
+  background:var(--gold); border-color:var(--gold); color:var(--white);
+}
+.how-step h3 { color:var(--cream); margin-bottom:14px; font-size:20px; }
+.how-step p { font-size:14px; color:rgba(250,247,242,0.45); line-height:1.75; }
+
+/* ─── CTA BAND ─── */
+.cta-band {
+  position:relative; overflow:hidden;
+  padding:120px 56px;
+  background:var(--ink2);
+  display:flex; align-items:center; justify-content:space-between; gap:40px;
+}
+.cta-band-bg {
+  position:absolute; inset:0;
+  background-image:url('https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=1600&q=70&auto=format&fit=crop');
+  background-size:cover; background-position:center;
+  opacity:0.12;
+}
+.cta-band-content { position:relative; z-index:1; max-width:600px; }
+.cta-band h2 { color:var(--cream); margin-bottom:16px; }
+.cta-band p { color:rgba(250,247,242,0.55); font-size:17px; line-height:1.75; }
+.cta-band-action { position:relative; z-index:1; flex-shrink:0; }
+
+/* ─── FORM PAGE ─── */
+.form-page { padding-top:72px; }
+.form-hero {
+  position:relative; height:420px; overflow:hidden;
+  display:flex; align-items:flex-end;
+}
+.form-hero-bg {
+  position:absolute; inset:0;
+  background-image:url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1600&q=80&auto=format&fit=crop');
+  background-size:cover; background-position:center 40%;
+}
+.form-hero-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to bottom, rgba(13,13,13,0.3), rgba(13,13,13,0.85));
+}
+.form-hero-content { position:relative; z-index:1; padding:0 56px 56px; }
+.form-hero-content .label-tag { color:var(--gold2); }
+.form-hero-content .label-tag::before { background:var(--gold2); }
+.form-hero-content h1 { color:var(--white); font-size:clamp(36px,5vw,64px); margin-top:12px; }
+.form-body { padding:80px 56px; max-width:1000px; }
+.form-body h3 { margin-bottom:8px; }
+.form-body > p { color:var(--muted); font-size:16px; margin-bottom:56px; }
+
+.form-grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+.fg { display:flex; flex-direction:column; gap:8px; }
+.fg.full { grid-column:span 2; }
+.fg label {
+  font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--muted2); font-weight:500;
+}
+.fg input, .fg select, .fg textarea {
+  background:var(--cream2); border:1px solid var(--cream3);
+  color:var(--ink); padding:14px 18px;
+  font-family:'Outfit',sans-serif; font-size:15px;
+  outline:none; transition:border-color .2s, background .2s;
+  border-radius:0; -webkit-appearance:none;
+}
+.fg input:focus, .fg select:focus, .fg textarea:focus {
+  border-color:var(--gold); background:var(--white);
+}
+.fg textarea { resize:vertical; min-height:130px; }
+.fg select option { background:var(--cream); }
+.fg-check {
+  display:flex; align-items:flex-start; gap:12px;
+  grid-column:span 2; margin-top:8px;
+}
+.fg-check input { width:18px; height:18px; flex-shrink:0; margin-top:3px; accent-color:var(--gold); }
+.fg-check label {
+  font-size:13px; color:var(--muted); line-height:1.65;
+  text-transform:none; letter-spacing:0;
+}
+.form-submit-row { grid-column:span 2; margin-top:8px; }
+.success-msg {
+  display:none;
+  background:var(--cream2); border-left:4px solid var(--gold);
+  padding:24px 28px; margin-top:32px;
+}
+.success-msg.show { display:block; }
+.success-msg p { color:var(--ink3); font-size:15px; line-height:1.7; }
+
+/* ─── CONTACT PAGE ─── */
+.contact-page { padding-top:72px; }
+.contact-hero {
+  position:relative; height:380px; overflow:hidden;
+  display:flex; align-items:flex-end;
+}
+.contact-hero-bg {
+  position:absolute; inset:0;
+  background-image:url('https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=1600&q=80&auto=format&fit=crop');
+  background-size:cover; background-position:center 60%;
+}
+.contact-hero-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to bottom, rgba(13,13,13,0.2), rgba(13,13,13,0.82));
+}
+.contact-hero-content { position:relative; z-index:1; padding:0 56px 56px; }
+.contact-hero-content h1 { color:var(--white); font-size:clamp(36px,5vw,64px); margin-top:12px; }
+.contact-body {
+  display:grid; grid-template-columns:1fr 1.4fr; gap:0;
+  min-height:500px;
+}
+.contact-info { background:var(--ink2); padding:72px 56px; }
+.contact-info h3 { color:var(--cream); margin-bottom:40px; }
+.contact-row { margin-bottom:32px; }
+.contact-row-label {
+  font-size:10px; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--gold); font-weight:600; margin-bottom:6px;
+}
+.contact-row-val { font-size:16px; color:rgba(250,247,242,0.75); }
+.contact-map-area {
+  background:var(--cream2); position:relative;
+  display:flex; align-items:center; justify-content:center;
+  overflow:hidden;
+}
+.contact-map-area img {
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; opacity:0.35;
+}
+.contact-map-pin {
+  position:relative; z-index:1; text-align:center;
+}
+.contact-map-pin svg { width:48px; height:48px; color:var(--gold); margin-bottom:12px; }
+.contact-map-pin p {
+  font-size:13px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--muted); font-weight:500;
+}
+
+/* ─── SERVICE DETAIL PAGE ─── */
+.service-detail-page { padding-top:72px; }
+.service-hero {
+  position:relative; height:500px; overflow:hidden;
+  display:flex; align-items:flex-end;
+}
+.service-hero img {
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover;
+}
+.service-hero-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to bottom, rgba(13,13,13,0.1), rgba(13,13,13,0.78));
+}
+.service-hero-content { position:relative; z-index:1; padding:0 56px 64px; max-width:800px; }
+.service-hero-content h1 { color:var(--white); margin-top:12px; }
+.service-hero-content p { color:rgba(255,255,255,0.7); font-size:18px; margin-top:16px; line-height:1.75; }
+.service-detail-body { display:grid; grid-template-columns:1fr 360px; gap:80px; padding:80px 56px; align-items:start; }
+.service-detail-main h3 { margin-bottom:16px; font-size:26px; }
+.service-detail-main p { color:var(--muted); font-size:16px; line-height:1.8; margin-bottom:28px; }
+.service-detail-sidebar {
+  background:var(--cream2); padding:40px;
+  border-top:3px solid var(--gold);
+  position:sticky; top:90px;
+}
+.service-detail-sidebar h4 { margin-bottom:20px; }
+.sidebar-list { list-style:none; display:flex; flex-direction:column; gap:12px; margin-bottom:28px; }
+.sidebar-list li { font-size:14px; color:var(--muted); padding-left:16px; position:relative; line-height:1.5; }
+.sidebar-list li::before { content:'–'; position:absolute; left:0; color:var(--gold); }
+.service-photo-grid { display:grid; grid-template-columns:1fr 1fr; gap:4px; margin:40px 0; }
+.service-photo-grid img { width:100%; aspect-ratio:4/3; object-fit:cover; }
+
+/* ─── ABOUT PAGE ─── */
+.about-page { padding-top:72px; }
+.about-hero {
+  position:relative; height:480px; overflow:hidden;
+  display:flex; align-items:flex-end;
+}
+.about-hero-bg {
+  position:absolute; inset:0;
+  background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80&auto=format&fit=crop');
+  background-size:cover; background-position:center 40%;
+}
+.about-hero-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to bottom, rgba(13,13,13,0.15), rgba(13,13,13,0.80));
+}
+.about-hero-content { position:relative; z-index:1; padding:0 56px 64px; }
+.about-hero-content h1 { color:var(--white); margin-top:12px; }
+.about-body { padding:80px 56px; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+.about-text p { color:var(--muted); font-size:16px; line-height:1.85; margin-bottom:20px; }
+.about-img { position:relative; }
+.about-img img { width:100%; aspect-ratio:4/5; object-fit:cover; }
+.about-img-badge {
+  position:absolute; bottom:-24px; right:-24px;
+  background:var(--gold); width:140px; height:140px;
+  display:flex; flex-direction:column; align-items:center;
+  justify-content:center; text-align:center;
+  color:var(--white);
+}
+.about-img-badge strong { font-family:'Playfair Display',serif; font-size:36px; line-height:1; }
+.about-img-badge span { font-size:10px; letter-spacing:.15em; text-transform:uppercase; margin-top:4px; }
+.about-values { padding:0 56px 80px; }
+.about-values-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; background:var(--cream3); }
+.about-val { background:var(--cream); padding:40px 32px; }
+.about-val-icon { width:36px; height:36px; border:1px solid var(--gold); display:flex; align-items:center; justify-content:center; color:var(--gold); font-family:'Playfair Display',serif; font-size:16px; margin-bottom:16px; }
+.about-val h4 { font-size:17px; margin-bottom:8px; }
+.about-val p { font-size:13px; color:var(--muted); line-height:1.7; }
+
+/* ─── GALLERY PAGE ─── */
+.gallery-page { padding-top:72px; }
+.gallery-hero {
+  position:relative; height:360px; overflow:hidden;
+  display:flex; align-items:flex-end;
+}
+.gallery-hero-bg {
+  position:absolute; inset:0;
+  background-image:url('https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=1600&q=80&auto=format&fit=crop');
+  background-size:cover; background-position:center;
+}
+.gallery-hero-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to bottom, rgba(13,13,13,0.2), rgba(13,13,13,0.80));
+}
+.gallery-hero-content { position:relative; z-index:1; padding:0 56px 56px; }
+.gallery-hero-content h1 { color:var(--white); margin-top:12px; }
+.gallery-grid-main { padding:60px 56px; }
+.gallery-masonry {
+  columns:3; gap:6px;
+}
+.gallery-masonry-item {
+  break-inside:avoid; margin-bottom:6px;
+  overflow:hidden; position:relative; cursor:pointer;
+}
+.gallery-masonry-item img {
+  width:100%; display:block;
+  transition:transform .5s;
+}
+.gallery-masonry-item:hover img { transform:scale(1.05); }
+.gallery-note-text {
+  text-align:center; padding:0 56px 60px;
+  font-size:15px; color:var(--muted2); font-style:italic;
+}
+
+/* ─── IMPRESSUM PAGE ─── */
+.legal-page { padding:140px 56px 80px; max-width:800px; }
+.legal-page h1 { margin-bottom:48px; }
+.legal-page h3 { margin:36px 0 12px; font-size:20px; }
+.legal-page p { color:var(--muted); font-size:15px; line-height:1.8; margin-bottom:12px; }
+
+/* ─── PRIVACY PAGE ─── */
+
+/* ─── FOOTER ─── */
+footer {
+  background:var(--ink); padding:64px 56px 32px;
+}
+.footer-top {
+  display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:56px;
+  padding-bottom:48px;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  margin-bottom:32px;
+}
+.footer-brand-col .footer-logo {
+  font-family:'Playfair Display',serif; font-size:20px;
+  color:var(--cream); margin-bottom:16px; display:block;
+}
+.footer-brand-col .footer-logo span { color:var(--gold); }
+.footer-brand-col p { font-size:13px; color:rgba(250,247,242,0.35); line-height:1.75; margin-bottom:24px; }
+.footer-col h5 {
+  font-family:'Outfit',sans-serif; font-size:10px;
+  letter-spacing:.18em; text-transform:uppercase;
+  color:var(--gold); font-weight:600; margin-bottom:20px;
+}
+.footer-col ul { list-style:none; display:flex; flex-direction:column; gap:10px; }
+.footer-col ul li button, .footer-col ul li a {
+  background:none; border:none; cursor:pointer;
+  font-family:'Outfit',sans-serif; font-size:13px;
+  color:rgba(250,247,242,0.38); text-decoration:none;
+  transition:color .2s; text-align:left; padding:0;
+}
+.footer-col ul li button:hover, .footer-col ul li a:hover { color:var(--gold2); }
+.footer-bottom {
+  display:flex; justify-content:space-between; align-items:center;
+  flex-wrap:wrap; gap:12px;
+}
+.footer-bottom p { font-size:12px; color:rgba(250,247,242,0.2); }
+.footer-bottom-links { display:flex; gap:20px; }
+.footer-bottom-links button {
+  background:none; border:none; cursor:pointer;
+  font-family:'Outfit',sans-serif; font-size:11px;
+  letter-spacing:.08em; text-transform:uppercase;
+  color:rgba(250,247,242,0.2); transition:color .2s;
+}
+.footer-bottom-links button:hover { color:var(--gold2); }
+
+/* ─── MOBILE MENU ─── */
+.hamburger {
+  display:none; flex-direction:column; gap:5px;
+  background:none; border:none; cursor:pointer; padding:4px;
+}
+.hamburger span { width:24px; height:1.5px; background:var(--ink); display:block; transition:all .3s; }
+.mobile-menu {
+  display:none; position:fixed; inset:0; z-index:999;
+  background:var(--cream); padding:96px 32px 40px;
+  flex-direction:column; gap:8px;
+}
+.mobile-menu.open { display:flex; }
+.mobile-menu button {
+  background:none; border:none; cursor:pointer; text-align:left;
+  font-family:'Playfair Display',serif; font-size:28px;
+  color:var(--ink); padding:12px 0;
+  border-bottom:1px solid var(--cream3);
+  transition:color .2s;
+}
+.mobile-menu button:hover { color:var(--gold); }
+.mobile-close {
+  position:absolute; top:24px; right:24px;
+  background:none; border:none; cursor:pointer;
+  font-size:24px; color:var(--muted);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width:1024px) {
+  :root { --section-pad: 80px; }
+  nav { padding:0 32px; }
+  .nav-links { gap:4px; }
+  .hero-content { padding:0 32px 64px; }
+  .section { padding:var(--section-pad) 32px; }
+  .intro-strip { grid-template-columns:1fr 1fr; padding:40px 32px; }
+  .services-grid { grid-template-columns:1fr 1fr; }
+  .split { grid-template-columns:1fr; }
+  .split-img { min-height:400px; }
+  .catering-showcase { grid-template-columns:1fr 1fr; }
+  .catering-tile.tall { grid-row:auto; }
+  .streetfood-grid { grid-template-columns:1fr 1fr; }
+  .why-grid { grid-template-columns:1fr 1fr; }
+  .footer-top { grid-template-columns:1fr 1fr; gap:40px; }
+  .service-detail-body { grid-template-columns:1fr; }
+  .service-detail-sidebar { position:static; }
+  .about-body { grid-template-columns:1fr; }
+  .about-values-grid { grid-template-columns:1fr 1fr; }
+  .contact-body { grid-template-columns:1fr; }
+  .contact-map-area { min-height:320px; }
+  .gallery-masonry { columns:2; }
+}
+
+@media (max-width:768px) {
+  nav { padding:0 20px; }
+  .nav-links { display:none; }
+  .hamburger { display:flex; }
+  .hero-content { padding:0 20px 56px; }
+  .hero-stats { display:none; }
+  .hero-scroll { display:none; }
+  .section { padding:60px 20px; }
+  .section-header { margin-bottom:40px; }
+  .intro-strip { grid-template-columns:1fr; padding:32px 20px; }
+  .intro-item { border-right:none; padding:16px 0; border-bottom:1px solid rgba(255,255,255,0.07); }
+  .intro-item:last-child { border-bottom:none; }
+  .services-grid { grid-template-columns:1fr; }
+  .catering-showcase { grid-template-columns:1fr; }
+  .streetfood-grid { grid-template-columns:1fr 1fr; }
+  .why-grid { grid-template-columns:1fr; }
+  .how-steps { grid-template-columns:1fr; }
+  .how-steps::before { display:none; }
+  .cta-band { flex-direction:column; padding:64px 20px; }
+  .mosaic { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+  .mosaic-item.tall { grid-row:auto; }
+  .footer-top { grid-template-columns:1fr; gap:32px; }
+  .form-body { padding:48px 20px; }
+  .form-grid { grid-template-columns:1fr; }
+  .fg.full { grid-column:span 1; }
+  .fg-check, .form-submit-row { grid-column:span 1; }
+  .legal-page, .gallery-grid-main, .gallery-note-text { padding-left:20px; padding-right:20px; }
+  .gallery-masonry { columns:1; }
+  .about-body, .about-values { padding:48px 20px; }
+  .contact-info, .service-detail-body { padding:48px 20px; }
+  .service-hero-content, .form-hero-content, .contact-hero-content,
+  .about-hero-content, .gallery-hero-content { padding:0 20px 48px; }
+  footer { padding:48px 20px 24px; }
+  .footer-bottom { flex-direction:column; gap:8px; }
+  .about-img-badge { bottom:-16px; right:-16px; width:110px; height:110px; }
+  .about-img-badge strong { font-size:28px; }
+  .service-photo-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a class="nav-logo" onclick="showPage('home')">
+    ANTIOCHIA<span>·</span>EVENT
+    <small>Catering &amp; Organization · Bern</small>
+  </a>
+  <ul class="nav-links">
+    <li><button onclick="showPage('home')" class="active">Home</button></li>
+    <li><button onclick="showPage('weddings')">Hochzeiten</button></li>
+    <li><button onclick="showPage('catering')">Catering</button></li>
+    <li><button onclick="showPage('streetfood')">Street Food</button></li>
+    <li><button onclick="showPage('about')">Über uns</button></li>
+    <li><button onclick="showPage('gallery')">Galerie</button></li>
+    <li><button onclick="showPage('offer')" class="nav-cta-btn">Angebot anfragen</button></li>
+  </ul>
+  <div class="nav-lang">
+    <button class="active" onclick="setLang('de')">DE</button>
+    <span style="color:var(--muted2)">·</span>
+    <button onclick="setLang('en')">EN</button>
+    <span style="color:var(--muted2)">·</span>
+    <button onclick="setLang('tr')">TR</button>
+  </div>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <button class="mobile-close" onclick="toggleMenu()">✕</button>
+  <button onclick="showPage('home');toggleMenu()">Home</button>
+  <button onclick="showPage('weddings');toggleMenu()">Hochzeiten</button>
+  <button onclick="showPage('catering');toggleMenu()">Catering</button>
+  <button onclick="showPage('streetfood');toggleMenu()">Street Food</button>
+  <button onclick="showPage('about');toggleMenu()">Über uns</button>
+  <button onclick="showPage('gallery');toggleMenu()">Galerie</button>
+  <button onclick="showPage('offer');toggleMenu()">Angebot anfragen</button>
+  <button onclick="showPage('contact');toggleMenu()">Kontakt</button>
+</div>
+
+<!-- ════════════════════════════════
+     PAGE: HOME
+════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="label-tag hero-tag anim-fadeUp d1" data-i18n="hero_tag">Bern, Schweiz · Event Catering</div>
+      <h1 class="anim-fadeUp d2">
+        <em>Unvergessliche</em><br>
+        Momente beginnen<br>
+        mit dem richtigen Team
+      </h1>
+      <p class="hero-sub anim-fadeUp d3" data-i18n="hero_sub">
+        Hochzeiten, private Feiern, Festivals und Street-Food-Stände –
+        wir bringen Gastfreundschaft, Qualität und Verlässlichkeit an Ihren Anlass.
+      </p>
+      <div class="hero-btns anim-fadeUp d4">
+        <button class="btn-primary" onclick="showPage('offer')" data-i18n="hero_btn1">Angebot anfragen</button>
+        <button class="btn-outline" onclick="scrollToServices()" data-i18n="hero_btn2">Unsere Leistungen</button>
+      </div>
+    </div>
+    <div class="hero-stats anim-fadeIn d3">
+      <div class="hero-stat-item">
+        <div class="hero-stat-num">200+</div>
+        <div class="hero-stat-label">Events</div>
+      </div>
+      <div class="hero-stat-item">
+        <div class="hero-stat-num">3</div>
+        <div class="hero-stat-label">Sprachen</div>
+      </div>
+      <div class="hero-stat-item">
+        <div class="hero-stat-num">CH</div>
+        <div class="hero-stat-label">Schweizweit</div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- INTRO STRIP -->
+  <div class="intro-strip">
+    <div class="intro-item">
+      <div class="intro-icon">H</div>
+      <div class="intro-item-text">
+        <strong data-i18n="strip1_title">Hochzeiten</strong>
+        <span data-i18n="strip1_sub">Planung &amp; Catering</span>
+      </div>
+    </div>
+    <div class="intro-item">
+      <div class="intro-icon">C</div>
+      <div class="intro-item-text">
+        <strong data-i18n="strip2_title">Catering</strong>
+        <span data-i18n="strip2_sub">Türkisch &amp; International</span>
+      </div>
+    </div>
+    <div class="intro-item">
+      <div class="intro-icon">F</div>
+      <div class="intro-item-text">
+        <strong data-i18n="strip3_title">Street Food</strong>
+        <span data-i18n="strip3_sub">Festivals &amp; Events</span>
+      </div>
+    </div>
+    <div class="intro-item">
+      <div class="intro-icon">E</div>
+      <div class="intro-item-text">
+        <strong data-i18n="strip4_title">Event Support</strong>
+        <span data-i18n="strip4_sub">Personal &amp; Koordination</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="section" id="services-section">
+    <div class="section-header">
+      <div class="label-tag" data-i18n="svc_label">Leistungen</div>
+      <h2 data-i18n="svc_h2">Was wir für Sie tun</h2>
+      <p data-i18n="svc_sub">Von der intimen Familienfeier bis zum Grossevent – wir planen individuell und verlässlich.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card" onclick="showPage('weddings')">
+        <div class="service-card-overflow">
+          <img class="service-card-img" src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=800&q=80&auto=format&fit=crop" alt="Hochzeit">
+        </div>
+        <span class="service-num">01</span>
+        <h3 data-i18n="svc1_title">Hochzeiten &amp; Private Events</h3>
+        <p data-i18n="svc1_desc">Maßgeschneiderte Menüs, Servis-Personal und vollständige Veranstaltungskoordination für Ihren besonderen Tag.</p>
+        <button class="service-link" data-i18n="svc_more">Mehr erfahren →</button>
+      </div>
+      <div class="service-card" onclick="showPage('catering')">
+        <div class="service-card-overflow">
+          <img class="service-card-img" src="https://images.unsplash.com/photo-1555244162-803834f70033?w=800&q=80&auto=format&fit=crop" alt="Catering">
+        </div>
+        <span class="service-num">02</span>
+        <h3 data-i18n="svc2_title">Catering Services</h3>
+        <p data-i18n="svc2_desc">Türkische und internationale Küche, Buffets, warme Speisen und individuelle Menügestaltung.</p>
+        <button class="service-link" data-i18n="svc_more">Mehr erfahren →</button>
+      </div>
+      <div class="service-card featured" onclick="showPage('streetfood')">
+        <div class="service-card-overflow">
+          <img class="service-card-img" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80&auto=format&fit=crop" alt="Street Food">
+        </div>
+        <span class="service-num" style="color:rgba(212,173,122,0.2)">03</span>
+        <h3 data-i18n="svc3_title">Street Food &amp; Festival</h3>
+        <p data-i18n="svc3_desc">Döner, Grill und Street-Food-Stände für Festivals, Kulturevents und Sportveranstaltungen.</p>
+        <button class="service-link" data-i18n="svc_more">Mehr erfahren →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEDDINGS SPLIT -->
+  <div class="split">
+    <div class="split-img">
+      <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=900&q=85&auto=format&fit=crop" alt="Hochzeit Tisch">
+      <div class="split-img-overlay"></div>
+    </div>
+    <div class="split-content">
+      <div class="label-tag" data-i18n="wed_label">Hochzeiten</div>
+      <h2 data-i18n="wed_h2">Ihr schönster Tag – perfekt organisiert</h2>
+      <p data-i18n="wed_p">Jede Hochzeit ist einzigartig. Wir hören zuerst zu, planen sorgfältig und begleiten Sie vom ersten Gespräch bis zum letzten Tanz.</p>
+      <ul class="feature-list">
+        <li data-i18n="wf1">Individuelle Hochzeitsmenüs</li>
+        <li data-i18n="wf2">Türkische und europäische Küche</li>
+        <li data-i18n="wf3">Professionelles Servis-Personal</li>
+        <li data-i18n="wf4">Tischaufbau und Dekoration</li>
+        <li data-i18n="wf5">Gästeempfang und Ablaufkoordination</li>
+      </ul>
+      <button class="btn-primary" onclick="showPage('weddings')" data-i18n="wed_btn">Zur Hochzeitsseite</button>
+    </div>
+  </div>
+
+  <!-- CATERING SHOWCASE -->
+  <section class="section" style="padding-bottom:0; padding-top:var(--section-pad)">
+    <div class="section-header">
+      <div class="label-tag" data-i18n="cat_label">Catering</div>
+      <h2 data-i18n="cat_h2">Kulinarik, die verbindet</h2>
+      <p data-i18n="cat_sub">Türkisch, international, vegetarisch, Halal – wir passen uns Ihren Gästen an.</p>
+    </div>
+  </section>
+  <div class="catering-showcase">
+    <div class="catering-tile tall">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80&auto=format&fit=crop" alt="Buffet">
+      <div class="catering-tile-label" data-i18n="ctile1">Warme Speisen</div>
+    </div>
+    <div class="catering-tile">
+      <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80&auto=format&fit=crop" alt="Mezze">
+      <div class="catering-tile-label" data-i18n="ctile2">Türkische Küche</div>
+    </div>
+    <div class="catering-tile">
+      <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&q=80&auto=format&fit=crop" alt="Desserts">
+      <div class="catering-tile-label" data-i18n="ctile3">Desserts</div>
+    </div>
+    <div class="catering-info">
+      <h3 data-i18n="cinfo_h">Flexible Menüs</h3>
+      <p data-i18n="cinfo_p">Buffet, à la carte oder individuelle Zusammenstellung – wir erstellen Ihr Menü nach Ihren Wünschen.</p>
+    </div>
+    <div class="catering-tile">
+      <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?w=600&q=80&auto=format&fit=crop" alt="Buffet">
+      <div class="catering-tile-label" data-i18n="ctile4">Buffet-Service</div>
+    </div>
+  </div>
+
+  <!-- STREET FOOD -->
+  <section class="section streetfood-section">
+    <div class="section-header">
+      <div class="label-tag" data-i18n="sf_label">Street Food</div>
+      <h2 style="color:var(--cream)" data-i18n="sf_h2">Festival-Stände &amp; Outdoor-Events</h2>
+      <p data-i18n="sf_sub">Döner, Grill und Street-Food-Erlebnisse für jede Grösse.</p>
+    </div>
+    <div class="streetfood-grid">
+      <div class="sf-card">
+        <div class="sf-card-icon">D</div>
+        <h4 data-i18n="sfc1_h">Döner &amp; Grill</h4>
+        <p data-i18n="sfc1_p">Frisch zubereiteter Döner und Grillspezialitäten direkt am Stand.</p>
+      </div>
+      <div class="sf-card">
+        <div class="sf-card-icon">F</div>
+        <h4 data-i18n="sfc2_h">Festival-Catering</h4>
+        <p data-i18n="sfc2_p">Kompletter Stand-Service für Kulturfestivals und Stadtfeste.</p>
+      </div>
+      <div class="sf-card">
+        <div class="sf-card-icon">S</div>
+        <h4 data-i18n="sfc3_h">Sportevents</h4>
+        <p data-i18n="sfc3_p">Schnelle, hochwertige Verpflegung für Sport- und Freizeitveranstaltungen.</p>
+      </div>
+      <div class="sf-card">
+        <div class="sf-card-icon">M</div>
+        <h4 data-i18n="sfc4_h">Mobile Küche</h4>
+        <p data-i18n="sfc4_p">Vollausgestatteter mobiler Küchenbetrieb – unabhängig vom Standort.</p>
+      </div>
+    </div>
+    <div style="margin-top:48px; text-align:center;">
+      <button class="btn-primary" onclick="showPage('streetfood')" data-i18n="sf_btn">Mehr zu Street Food</button>
+    </div>
+  </section>
+
+  <!-- PHOTO MOSAIC -->
+  <section class="section" style="padding-bottom:0">
+    <div class="section-header">
+      <div class="label-tag" data-i18n="mosaic_label">Galerie</div>
+      <h2 data-i18n="mosaic_h2">Eindrücke</h2>
+    </div>
+    <div class="mosaic">
+      <div class="mosaic-item tall">
+        <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80&auto=format&fit=crop" alt="Event">
+        <div class="mosaic-overlay"></div>
+      </div>
+      <div class="mosaic-item">
+        <img src="https://images.unsplash.com/photo-1555244162-803834f70033?w=600&q=80&auto=format&fit=crop" alt="Catering">
+        <div class="mosaic-overlay"></div>
+      </div>
+      <div class="mosaic-item">
+        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=600&q=80&auto=format&fit=crop" alt="Festival">
+        <div class="mosaic-overlay"></div>
+      </div>
+      <div class="mosaic-item">
+        <img src="https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?w=600&q=80&auto=format&fit=crop" alt="Food">
+        <div class="mosaic-overlay"></div>
+      </div>
+      <div class="mosaic-item">
+        <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600&q=80&auto=format&fit=crop" alt="Catering">
+        <div class="mosaic-overlay"></div>
+      </div>
+    </div>
+    <div style="text-align:center;padding:32px 0 0;">
+      <button class="btn-outline" style="color:var(--ink);border-color:var(--ink3)" onclick="showPage('gallery')" data-i18n="mosaic_btn">Alle Fotos ansehen</button>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section why-section">
+    <div class="section-header">
+      <div class="label-tag" data-i18n="why_label">Warum wir</div>
+      <h2 data-i18n="why_h2">Flexibel. Verlässlich. Herzlich.</h2>
+      <p data-i18n="why_sub">Unser Team verbindet Gastfreundschaft, kulturelle Vielfalt und professionelle Eventkoordination.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-num">01</div>
+        <h4 data-i18n="why1_h">Bern ansässig</h4>
+        <p data-i18n="why1_p">Wir kennen die Region und sind für ausgewählte Anlässe in der ganzen Schweiz verfügbar.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">02</div>
+        <h4 data-i18n="why2_h">Kulturelle Vielfalt</h4>
+        <p data-i18n="why2_p">Mehrsprachiges Team mit Erfahrung in türkischen, arabischen und europäischen Feiern.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">03</div>
+        <h4 data-i18n="why3_h">Individuelle Menüs</h4>
+        <p data-i18n="why3_p">Türkisch, international, vegetarisch, Halal – wir passen das Menü an Ihre Gäste an.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">04</div>
+        <h4 data-i18n="why4_h">Kein Standardpaket</h4>
+        <p data-i18n="why4_p">Jedes Angebot wird individuell nach Ihren Anforderungen erstellt – transparent und fair.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">05</div>
+        <h4 data-i18n="why5_h">Transparente Preise</h4>
+        <p data-i18n="why5_p">Klare Kalkulation, keine versteckten Kosten. Wir besprechen alles offen im Vorfeld.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">06</div>
+        <h4 data-i18n="why6_h">Erfahrenes Team</h4>
+        <p data-i18n="why6_p">Hochzeiten, Festivals und Firmenfeiern – wir haben Erfahrung in verschiedensten Formaten.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section how-section">
+    <div class="section-header">
+      <div class="label-tag" data-i18n="how_label">Ablauf</div>
+      <h2 style="color:var(--cream)" data-i18n="how_h2">So einfach geht's</h2>
+    </div>
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="how-dot">1</div>
+        <h3 data-i18n="how1_h">Kontakt aufnehmen</h3>
+        <p data-i18n="how1_p">Datum, Ort, Gästezahl und Wünsche – per Formular, E-Mail oder Telefon.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-dot">2</div>
+        <h3 data-i18n="how2_h">Angebot erhalten</h3>
+        <p data-i18n="how2_p">Individuelles Angebot mit Menü, Personal und Koordination – transparent kalkuliert.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-dot">3</div>
+        <h3 data-i18n="how3_h">Entspannt geniessen</h3>
+        <p data-i18n="how3_p">Am Eventtag übernehmen wir alles – von der Anlieferung bis zum Abschluss.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <div class="cta-band">
+    <div class="cta-band-bg"></div>
+    <div class="cta-band-content">
+      <div class="label-tag" style="color:var(--gold2)">— Jetzt anfragen</div>
+      <h2 data-i18n="cta_h">Planen Sie eine Hochzeit oder ein Event?</h2>
+      <p data-i18n="cta_p">Erzählen Sie uns von Ihrem Anlass. Wir melden uns innerhalb von 48 Stunden mit einem individuellen Angebot.</p>
+    </div>
+    <div class="cta-band-action">
+      <button class="btn-primary" onclick="showPage('offer')" data-i18n="cta_btn">Angebot anfragen</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand-col">
+        <span class="footer-logo">ANTIOCHIA<span>·</span>EVENT</span>
+        <p data-i18n="footer_desc">Professionelles Event-Catering und Organisationsservice aus Bern. Hochzeiten, Feiern, Festivals und Street-Food-Stände in der ganzen Schweiz.</p>
+        <div style="font-size:12px;color:rgba(250,247,242,0.25);letter-spacing:.12em;text-transform:uppercase">Bern · Schweiz</div>
+      </div>
+      <div class="footer-col">
+        <h5 data-i18n="footer_nav">Navigation</h5>
+        <ul>
+          <li><button onclick="showPage('home')" data-i18n="nav_home">Home</button></li>
+          <li><button onclick="showPage('weddings')" data-i18n="nav_wed">Hochzeiten</button></li>
+          <li><button onclick="showPage('catering')" data-i18n="nav_cat">Catering</button></li>
+          <li><button onclick="showPage('streetfood')" data-i18n="nav_sf">Street Food</button></li>
+          <li><button onclick="showPage('gallery')" data-i18n="nav_gal">Galerie</button></li>
+          <li><button onclick="showPage('about')" data-i18n="nav_about">Über uns</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5 data-i18n="footer_svc">Leistungen</h5>
+        <ul>
+          <li><button onclick="showPage('weddings')" data-i18n="fsvc1">Hochzeits-Catering</button></li>
+          <li><button onclick="showPage('catering')" data-i18n="fsvc2">Event-Catering</button></li>
+          <li><button onclick="showPage('streetfood')" data-i18n="fsvc3">Street Food Stände</button></li>
+          <li><button onclick="showPage('catering')" data-i18n="fsvc4">Servis-Personal</button></li>
+          <li><button onclick="showPage('weddings')" data-i18n="fsvc5">Event-Koordination</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5 data-i18n="footer_contact">Kontakt</h5>
+        <ul>
+          <li><span style="color:rgba(250,247,242,0.35);font-size:13px">Bern, Schweiz</span></li>
+          <li><a href="mailto:info@antiochia-events.ch" style="color:rgba(250,247,242,0.38);font-size:13px;text-decoration:none">info@antiochia-events.ch</a></li>
+          <li><span style="color:rgba(250,247,242,0.35);font-size:13px">+41 XX XXX XX XX</span></li>
+          <li><button onclick="showPage('offer')" data-i18n="footer_cta">Angebot anfragen →</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Antiochia Event Catering · Bern, Schweiz</p>
+      <div class="footer-bottom-links">
+        <button onclick="showPage('impressum')" data-i18n="f_imp">Impressum</button>
+        <button onclick="showPage('privacy')" data-i18n="f_priv">Datenschutz</button>
+        <button onclick="showPage('contact')" data-i18n="f_con">Kontakt</button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ════════════════════════════════
+     PAGE: WEDDINGS
+════════════════════════════════ -->
+<div id="page-weddings" class="page">
+  <div class="service-hero">
+    <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1600&q=85&auto=format&fit=crop" alt="Hochzeit">
+    <div class="service-hero-overlay"></div>
+    <div class="service-hero-content">
+      <div class="label-tag" style="color:var(--gold2)">— Hochzeiten &amp; Private Events</div>
+      <h1 data-i18n="wp_h1">Ihr schönster Tag, perfekt inszeniert</h1>
+      <p data-i18n="wp_hero_p">Von der Menüplanung bis zur Koordination am Eventtag – wir begleiten Sie durch jeden Schritt.</p>
+    </div>
+  </div>
+  <div class="service-detail-body">
+    <div class="service-detail-main">
+      <div class="label-tag" style="margin-bottom:14px">— Was wir bieten</div>
+      <h3 data-i18n="wp_s1_h">Vollständiger Hochzeitsservice</h3>
+      <p data-i18n="wp_s1_p">Jede Hochzeit ist einzigartig – und genau so behandeln wir sie. Wir starten mit einem persönlichen Gespräch, lernen Ihre Wünsche kennen und erstellen ein massgeschneidertes Angebot. Unser erfahrenes Team kümmert sich um alles: von der Menügestaltung über den Tischaufbau bis zur Koordination des Ablaufs am grossen Tag.</p>
+      <h3 data-i18n="wp_s2_h" style="margin-top:40px">Kulinarische Vielfalt</h3>
+      <p data-i18n="wp_s2_p">Unser Küchenprogramm vereint türkische Traditionen mit internationalen Einflüssen. Wir bieten warme Gerichte, Buffets, Fingerfood und Desserts – immer frisch zubereitet. Vegetarische, vegane und Halal-Optionen sind auf Anfrage erhältlich.</p>
+      <div class="service-photo-grid">
+        <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=700&q=80&auto=format&fit=crop" alt="Hochzeit Tisch">
+        <img src="https://images.unsplash.com/photo-1607861716497-e65ab29fc7ac?w=700&q=80&auto=format&fit=crop" alt="Hochzeit Essen">
+        <img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?w=700&q=80&auto=format&fit=crop" alt="Hochzeit Blumen">
+        <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=700&q=80&auto=format&fit=crop" alt="Event">
+      </div>
+      <h3 data-i18n="wp_s3_h" style="margin-top:20px">Private Feiern aller Art</h3>
+      <p data-i18n="wp_s3_p">Neben Hochzeiten begleiten wir auch Verlobungsfeiern, Geburtstage, Familientreffen, Mevlid-Feiern, Vereinsevents und interkulturelle Feierlichkeiten. Ob 20 oder 500 Gäste – wir skalieren unser Angebot auf Ihren Bedarf.</p>
+    </div>
+    <div class="service-detail-sidebar">
+      <h4 data-i18n="wp_sidebar_h">Was ist inbegriffen?</h4>
+      <ul class="sidebar-list">
+        <li data-i18n="wp_sb1">Individuelle Menüplanung</li>
+        <li data-i18n="wp_sb2">Türkische &amp; internationale Küche</li>
+        <li data-i18n="wp_sb3">Professionelles Servis-Personal</li>
+        <li data-i18n="wp_sb4">Tischaufbau &amp; Geschirr</li>
+        <li data-i18n="wp_sb5">Dekorationsunterstützung</li>
+        <li data-i18n="wp_sb6">Gästeempfang</li>
+        <li data-i18n="wp_sb7">Ablaufkoordination</li>
+        <li data-i18n="wp_sb8">Parkplatz-Management</li>
+        <li data-i18n="wp_sb9">Halal auf Anfrage</li>
+        <li data-i18n="wp_sb10">Kein Schweinefleisch auf Anfrage</li>
+      </ul>
+      <button class="btn-primary" style="width:100%" onclick="showPage('offer')" data-i18n="wp_cta">Angebot anfragen</button>
+    </div>
+  </div>
+  <!-- reuse footer snippet -->
+  <div class="cta-band" style="padding:80px 56px">
+    <div class="cta-band-bg"></div>
+    <div class="cta-band-content">
+      <h2 data-i18n="cta_h">Planen Sie eine Hochzeit oder ein Event?</h2>
+      <p data-i18n="cta_p">Erzählen Sie uns von Ihrem Anlass. Wir melden uns innerhalb von 48 Stunden.</p>
+    </div>
+    <div class="cta-band-action">
+      <button class="btn-primary" onclick="showPage('offer')" data-i18n="cta_btn">Angebot anfragen</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     PAGE: CATERING
+════════════════════════════════ -->
+<div id="page-catering" class="page">
+  <div class="service-hero">
+    <img src="https://images.unsplash.com/photo-1555244162-803834f70033?w=1600&q=85&auto=format&fit=crop" alt="Catering">
+    <div class="service-hero-overlay"></div>
+    <div class="service-hero-content">
+      <div class="label-tag" style="color:var(--gold2)">— Catering Services</div>
+      <h1 data-i18n="cp_h1">Kulinarik, die Menschen verbindet</h1>
+      <p data-i18n="cp_hero_p">Frische Zutaten, liebevolle Zubereitung und flexible Menüs für jeden Anlass.</p>
+    </div>
+  </div>
+  <div class="service-detail-body">
+    <div class="service-detail-main">
+      <div class="label-tag" style="margin-bottom:14px">— Unser Angebot</div>
+      <h3 data-i18n="cp_s1_h">Türkische und internationale Küche</h3>
+      <p data-i18n="cp_s1_p">Unsere Küche verbindet die reiche Tradition der türkisch-anatolischen Küche mit internationalen Einflüssen. Warme Gerichte, Buffets, Mezze, Grillspezialitäten und süsse Desserts – alles frisch zubereitet für Ihren Anlass.</p>
+      <div class="service-photo-grid">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80&auto=format&fit=crop" alt="Küche">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700&q=80&auto=format&fit=crop" alt="Mezze">
+        <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?w=700&q=80&auto=format&fit=crop" alt="Buffet">
+        <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=700&q=80&auto=format&fit=crop" alt="Dessert">
+      </div>
+      <h3 data-i18n="cp_s2_h" style="margin-top:20px">Buffet oder à la Carte?</h3>
+      <p data-i18n="cp_s2_p">Wir bieten Buffet-Service, gesetzte Menüs und Fingerfood-Varianten an – je nach Anlass, Raum und Budget. Auf Wunsch übernehmen wir auch die komplette Tisch- und Buffetgestaltung.</p>
+    </div>
+    <div class="service-detail-sidebar">
+      <h4 data-i18n="cp_sidebar_h">Menüoptionen</h4>
+      <ul class="sidebar-list">
+        <li data-i18n="cp_sb1">Warme türkische Speisen</li>
+        <li data-i18n="cp_sb2">Europäische Gerichte</li>
+        <li data-i18n="cp_sb3">Mezze &amp; Vorspeisen</li>
+        <li data-i18n="cp_sb4">Grillgerichte</li>
+        <li data-i18n="cp_sb5">Offenes Buffet</li>
+        <li data-i18n="cp_sb6">Fingerfood</li>
+        <li data-i18n="cp_sb7">Vegetarische Optionen</li>
+        <li data-i18n="cp_sb8">Halal auf Anfrage</li>
+        <li data-i18n="cp_sb9">Kein Schweinefleisch auf Anfrage</li>
+        <li data-i18n="cp_sb10">Desserts &amp; Süsses</li>
+      </ul>
+      <button class="btn-primary" style="width:100%" onclick="showPage('offer')" data-i18n="wp_cta">Angebot anfragen</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     PAGE: STREET FOOD
+════════════════════════════════ -->
+<div id="page-streetfood" class="page">
+  <div class="service-hero">
+    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600&q=85&auto=format&fit=crop" alt="Street Food">
+    <div class="service-hero-overlay"></div>
+    <div class="service-hero-content">
+      <div class="label-tag" style="color:var(--gold2)">— Street Food &amp; Festival</div>
+      <h1 data-i18n="sfp_h1">Döner, Grill &amp; Street Food</h1>
+      <p data-i18n="sfp_hero_p">Mobile Verpflegungsstände für Festivals, Stadtfeste, Sportevents und Kulturveranstaltungen in der Schweiz.</p>
+    </div>
+  </div>
+  <div class="service-detail-body">
+    <div class="service-detail-main">
+      <div class="label-tag" style="margin-bottom:14px">— Festival &amp; Events</div>
+      <h3 data-i18n="sfp_s1_h">Professionelle Standbetreuung</h3>
+      <p data-i18n="sfp_s1_p">Ob kleines Stadtfest oder grosse Kulturveranstaltung – wir bringen unsere mobile Küche an Ihren Standort. Unser Team ist erfahren im Aufbau, Betrieb und Abbau von Street-Food-Ständen und gewährleistet einen reibungslosen Ablauf.</p>
+      <div class="service-photo-grid">
+        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=700&q=80&auto=format&fit=crop" alt="Festival">
+        <img src="https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?w=700&q=80&auto=format&fit=crop" alt="Grill">
+        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=700&q=80&auto=format&fit=crop" alt="Street Food">
+        <img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=700&q=80&auto=format&fit=crop" alt="Essen">
+      </div>
+    </div>
+    <div class="service-detail-sidebar">
+      <h4 data-i18n="sfp_sidebar_h">Unser Angebot</h4>
+      <ul class="sidebar-list">
+        <li data-i18n="sfp_sb1">Döner &amp; Grillspezialitäten</li>
+        <li data-i18n="sfp_sb2">Kompletter Standaufbau</li>
+        <li data-i18n="sfp_sb3">Eigene Ausrüstung</li>
+        <li data-i18n="sfp_sb4">Erfahrenes Personal</li>
+        <li data-i18n="sfp_sb5">Kulturfestivals</li>
+        <li data-i18n="sfp_sb6">Stadtfeste</li>
+        <li data-i18n="sfp_sb7">Sportveranstaltungen</li>
+        <li data-i18n="sfp_sb8">Private Outdoor-Events</li>
+      </ul>
+      <button class="btn-primary" style="width:100%" onclick="showPage('offer')" data-i18n="wp_cta">Angebot anfragen</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     PAGE: ABOUT
+════════════════════════════════ -->
+<div id="page-about" class="page about-page">
+  <div class="about-hero">
+    <div class="about-hero-bg"></div>
+    <div class="about-hero-overlay"></div>
+    <div class="about-hero-content">
+      <div class="label-tag" style="color:var(--gold2)">— Über uns</div>
+      <h1 data-i18n="ab_h1">Wir sind Antiochia</h1>
+    </div>
+  </div>
+  <div class="about-body">
+    <div class="about-text">
+      <div class="label-tag" style="margin-bottom:14px">— Unsere Geschichte</div>
+      <h2 data-i18n="ab_s1_h" style="margin:14px 0 24px">Gastfreundschaft ist unsere Wurzel</h2>
+      <p data-i18n="ab_s1_p1">Antiochia – der antike Name für Antakya – steht seit Jahrtausenden für Begegnung, Handel und Gastfreundschaft. Diese Tradition tragen wir in unsere Arbeit: Wir schaffen Momente, bei denen Menschen zusammenkommen, essen und feiern.</p>
+      <p data-i18n="ab_s1_p2">Unser Team ist in Bern verwurzelt und bringt türkisch-anatolische Kochkunst mit Schweizer Präzision und Zuverlässigkeit zusammen. Wir sprechen Deutsch, Englisch und Türkisch – und verstehen die kulturellen Nuancen, die eine gelungene Feier ausmachen.</p>
+      <p data-i18n="ab_s1_p3">Wir machen keine falschen Versprechen. Wir liefern, was wir zusagen – pünktlich, sorgfältig und mit echtem Engagement für jeden Anlass, egal ob 30 oder 300 Personen.</p>
+    </div>
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=85&auto=format&fit=crop" alt="Team">
+      <div class="about-img-badge">
+        <strong>CH</strong>
+        <span>Bern</span>
+      </div>
+    </div>
+  </div>
+  <div class="about-values">
+    <div class="about-values-grid">
+      <div class="about-val">
+        <div class="about-val-icon">V</div>
+        <h4 data-i18n="abv1_h">Verlässlichkeit</h4>
+        <p data-i18n="abv1_p">Wir halten, was wir versprechen. Pünktlich, sorgfältig, professionell.</p>
+      </div>
+      <div class="about-val">
+        <div class="about-val-icon">Q</div>
+        <h4 data-i18n="abv2_h">Qualität</h4>
+        <p data-i18n="abv2_p">Frische Zutaten, liebevolle Zubereitung und hohe Servicestandards.</p>
+      </div>
+      <div class="about-val">
+        <div class="about-val-icon">G</div>
+        <h4 data-i18n="abv3_h">Gastfreundschaft</h4>
+        <p data-i18n="abv3_p">Jeder Gast verdient ein warmes Lächeln und aufmerksamen Service.</p>
+      </div>
+      <div class="about-val">
+        <div class="about-val-icon">F</div>
+        <h4 data-i18n="abv4_h">Flexibilität</h4>
+        <p data-i18n="abv4_p">Kein Standard-Paket – jedes Angebot wird individuell auf Ihre Bedürfnisse zugeschnitten.</p>
+      </div>
+    </div>
+  </div>
+  <div class="cta-band" style="padding:80px 56px">
+    <div class="cta-band-bg"></div>
+    <div class="cta-band-content">
+      <h2 data-i18n="cta_h">Planen Sie eine Hochzeit oder ein Event?</h2>
+    </div>
+    <div class="cta-band-action">
+      <button class="btn-primary" onclick="showPage('offer')" data-i18n="cta_btn">Angebot anfragen</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     PAGE: GALLERY
+════════════════════════════════ -->
+<div id="page-gallery" class="page gallery-page">
+  <div class="gallery-hero">
+    <div class="gallery-hero-bg"></div>
+    <div class="gallery-hero-overlay"></div>
+    <div class="gallery-hero-content">
+      <div class="label-tag" style="color:var(--gold2)">— Galerie</div>
+      <h1 data-i18n="gal_h1">Eindrücke aus unserer Arbeit</h1>
+    </div>
+  </div>
+  <div class="gallery-grid-main">
+    <div class="gallery-masonry">
+      <div class="gallery-masonry-item"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&q=80&auto=format&fit=crop" alt="Hochzeit 1"></div>
+      <div class="gallery-masonry-item"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80&auto=format&fit=crop" alt="Essen"></div>
+      <div class="gallery-masonry-item"><img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600&q=80&auto=format&fit=crop" alt="Hochzeit 2"></div>
+      <div class="gallery-masonry-item"><img src="https://images.unsplash.com/photo-1555244162-803834f70033?w=600&q=80&auto=format&fit=crop" alt="Catering"></div>
+      <div class="gallery-masonry-item"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80&auto=format&fit=crop" alt="Street Food"></div>
+      <div class="gallery-masonry-item"><img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=600&q=80&auto=format&fit=crop" alt="Event"></div>
+      <div class="gallery-masonry-item"><img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=600&q=80&auto=format&fit=crop" alt="Festival"></div>
+      <div class="gallery-masonry-item"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80&auto=format&fit=crop" alt="Mezze"></div>
+      <div class="gallery-masonry-item"><img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&q=80&auto=format&fit=crop" alt="Dessert"></div>
+      <div class="gallery-masonry-item"><img src="https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?w=600&q=80&auto=format&fit=crop" alt="Grill"></div>
+      <div class="gallery-masonry-item"><img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?w=600&q=80&auto=format&fit=crop" alt="Buffet"></div>
+      <div class="gallery-masonry-item"><img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600&q=80&auto=format&fit=crop" alt="Catering 2"></div>
+    </div>
+  </div>
+  <p class="gallery-note-text" data-i18n="gal_note">Unsere Galerie wächst mit kommenden Veranstaltungen. Wir teilen lieber echte Eindrücke aus unserer Arbeit.</p>
+</div>
+
+<!-- ════════════════════════════════
+     PAGE: OFFER FORM
+════════════════════════════════ -->
+<div id="page-offer" class="page form-page">
+  <div class="form-hero">
+    <div class="form-hero-bg"></div>
+    <div class="form-hero-overlay"></div>
+    <div class="form-hero-content">
+      <div class="label-tag">— Anfrage</div>
+      <h1 data-i18n="form_h1">Angebot anfragen</h1>
+    </div>
+  </div>
+  <div class="form-body">
+    <h3 data-i18n="form_sub_h">Erzählen Sie uns von Ihrem Anlass</h3>
+    <p data-i18n="form_sub_p">Wir melden uns innerhalb von 48 Stunden mit einem individuellen Angebot. Felder mit * sind Pflichtfelder.</p>
+    <div class="form-grid" id="inquiry-form">
+      <div class="fg">
+        <label data-i18n="f_name">Name *</label>
+        <input type="text" id="f-name" placeholder="Vor- und Nachname">
+        <span class="field-error" id="err-name" style="font-size:12px;color:var(--gold3);display:none" data-i18n="e_name">Bitte Name eingeben</span>
+      </div>
+      <div class="fg">
+        <label data-i18n="f_phone">Telefon *</label>
+        <input type="tel" id="f-phone" placeholder="+41 ...">
+        <span class="field-error" id="err-phone" style="font-size:12px;color:var(--gold3);display:none" data-i18n="e_phone">Bitte Telefon eingeben</span>
+      </div>
+      <div class="fg">
+        <label data-i18n="f_email">E-Mail *</label>
+        <input type="email" id="f-email" placeholder="ihre@email.ch">
+        <span class="field-error" id="err-email" style="font-size:12px;color:var(--gold3);display:none" data-i18n="e_email">Bitte gültige E-Mail eingeben</span>
+      </div>
+      <div class="fg">
+        <label data-i18n="f_type">Art der Veranstaltung *</label>
+        <select id="f-type">
+          <option value="" data-i18n="f_type_ph">Bitte wählen</option>
+          <option value="hochzeit" data-i18n="ft1">Hochzeit</option>
+          <option value="privat" data-i18n="ft2">Private Feier</option>
+          <option value="firma" data-i18n="ft3">Firmenanlass</option>
+          <option value="festival" data-i18n="ft4">Festival / Stand</option>
+          <option value="catering" data-i18n="ft5">Nur Catering</option>
+          <option value="other" data-i18n="ft6">Anderes</option>
+        </select>
+        <span class="field-error" id="err-type" style="font-size:12px;color:var(--gold3);display:none" data-i18n="e_type">Bitte Veranstaltungsart wählen</span>
+      </div>
+      <div class="fg">
+        <label data-i18n="f_date">Datum der Veranstaltung</label>
+        <input type="date" id="f-date">
+      </div>
+      <div class="fg">
+        <label data-i18n="f_loc">Veranstaltungsort</label>
+        <input type="text" id="f-loc" placeholder="Stadt / Kanton">
+      </div>
+      <div class="fg">
+        <label data-i18n="f_guests">Anzahl Gäste (ungefähr)</label>
+        <input type="number" id="f-guests" placeholder="z. B. 80" min="1">
+      </div>
+      <div class="fg">
+        <label data-i18n="f_svc">Benötigte Leistungen</label>
+        <select id="f-svc">
+          <option value="" data-i18n="f_svc_ph">Bitte wählen</option>
+          <option value="full" data-i18n="fs1">Catering + Personal</option>
+          <option value="cater" data-i18n="fs2">Nur Catering</option>
+          <option value="staff" data-i18n="fs3">Nur Personal</option>
+          <option value="sf" data-i18n="fs4">Street Food Stand</option>
+          <option value="all" data-i18n="fs5">Vollservice inkl. Koordination</option>
+        </select>
+      </div>
+      <div class="fg full">
+        <label data-i18n="f_msg">Ihre Nachricht</label>
+        <textarea id="f-msg" placeholder="Erzählen Sie uns mehr über Ihren Anlass, besondere Wünsche oder Anforderungen…"></textarea>
+      </div>
+      <div class="fg-check">
+        <input type="checkbox" id="f-consent">
+        <label for="f-consent" data-i18n="f_consent_text">Ich stimme zu, dass Antiochia Event Catering mich bezüglich meiner Anfrage kontaktiert. Meine Daten werden ausschliesslich zur Vorbereitung und Beantwortung meiner Anfrage verwendet.</label>
+      </div>
+      <div class="form-submit-row">
+        <button class="btn-primary" onclick="submitForm()" data-i18n="f_submit">Anfrage absenden →</button>
+      </div>
+    </div>
+    <div class="success-msg" id="form-success">
+      <p data-i18n="f_success">✓ Vielen Dank für Ihre Anfrage. Wir melden uns innerhalb von 48 Stunden bei Ihnen.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     PAGE: CONTACT
+════════════════════════════════ -->
+<div id="page-contact" class="page contact-page">
+  <div class="contact-hero">
+    <div class="contact-hero-bg"></div>
+    <div class="contact-hero-overlay"></div>
+    <div class="contact-hero-content">
+      <div class="label-tag" style="color:var(--gold2)">— Kontakt</div>
+      <h1 data-i18n="con_h1">Sprechen Sie uns an</h1>
+    </div>
+  </div>
+  <div class="contact-body">
+    <div class="contact-info">
+      <h3 data-i18n="con_sub_h">Wir freuen uns auf Ihre Nachricht</h3>
+      <div class="contact-row">
+        <div class="contact-row-label" data-i18n="con_loc_l">Standort</div>
+        <div class="contact-row-val">Bern, Schweiz</div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-row-label">E-Mail</div>
+        <div class="contact-row-val">info@antiochia-events.ch</div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-row-label" data-i18n="con_tel_l">Telefon</div>
+        <div class="contact-row-val">+41 XX XXX XX XX</div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-row-label" data-i18n="con_lang_l">Sprachen</div>
+        <div class="contact-row-val">Deutsch · English · Türkçe</div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-row-label" data-i18n="con_resp_l">Antwortzeit</div>
+        <div class="contact-row-val" data-i18n="con_resp_v">Innerhalb von 48 Stunden</div>
+      </div>
+      <button class="btn-primary" style="margin-top:16px" onclick="showPage('offer')" data-i18n="con_cta">Angebot anfragen →</button>
+    </div>
+    <div class="contact-map-area">
+      <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=60&auto=format&fit=crop" alt="Bern">
+      <div class="contact-map-pin">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+          <circle cx="12" cy="9" r="2.5"/>
+        </svg>
+        <p>Bern, Schweiz</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     PAGE: IMPRESSUM
+════════════════════════════════ -->
+<div id="page-impressum" class="page">
+  <div class="legal-page">
+    <div class="label-tag" style="margin-bottom:20px">— Rechtliches</div>
+    <h1>Impressum</h1>
+    <h3>Anbieter</h3>
+    <p>Antiochia Event Catering<br>Bern, Schweiz<br>info@antiochia-events.ch</p>
+    <h3>Inhalt</h3>
+    <p>Die Inhalte dieser Website wurden mit grösster Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte kann jedoch keine Gewähr übernommen werden.</p>
+    <h3>Urheberrecht</h3>
+    <p>Die auf dieser Website veröffentlichten Inhalte unterliegen dem schweizerischen Urheberrecht. Jede vom Urheberrecht nicht zugelassene Verwertung bedarf der vorherigen schriftlichen Zustimmung.</p>
+    <h3>Haftung für Links</h3>
+    <p>Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen.</p>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     PAGE: PRIVACY
+════════════════════════════════ -->
+<div id="page-privacy" class="page">
+  <div class="legal-page">
+    <div class="label-tag" style="margin-bottom:20px">— Rechtliches</div>
+    <h1>Datenschutzerklärung</h1>
+    <h3>Verantwortliche Stelle</h3>
+    <p>Antiochia Event Catering, Bern, Schweiz. E-Mail: info@antiochia-events.ch</p>
+    <h3>Erhebung und Verarbeitung von Daten</h3>
+    <p>Wir erheben personenbezogene Daten nur, soweit dies für die Bereitstellung unserer Dienstleistungen notwendig ist. Daten aus dem Anfrage-Formular (Name, E-Mail, Telefon, Veranstaltungsdetails) werden ausschliesslich zur Bearbeitung Ihrer Anfrage verwendet.</p>
+    <h3>Weitergabe von Daten</h3>
+    <p>Ihre Daten werden nicht an Dritte weitergegeben. Eine Ausnahme besteht, wenn wir gesetzlich dazu verpflichtet sind.</p>
+    <h3>Cookies</h3>
+    <p>Diese Website verwendet keine Tracking-Cookies und keine Analyse-Tools von Drittanbietern.</p>
+    <h3>Ihre Rechte</h3>
+    <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung Ihrer Daten. Kontaktieren Sie uns unter info@antiochia-events.ch.</p>
+    <h3>Anwendbares Recht</h3>
+    <p>Es gilt das schweizerische Datenschutzgesetz (DSG). Gerichtsstand ist Bern, Schweiz.</p>
+  </div>
+</div>
+
+<!-- ════ JS ════ -->
+<script>
+// ── PAGE ROUTER ──
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + id);
+  if (target) {
+    target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  // refresh animations
+  target && target.querySelectorAll('.anim-fadeUp, .anim-fadeIn, .anim-slide').forEach(el => {
+    el.style.animation = 'none';
+    requestAnimationFrame(() => { el.style.animation = ''; });
+  });
+  applyLang();
+}
+
+function scrollToServices() {
+  const el = document.getElementById('services-section');
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll', () => {
+  document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// ── MOBILE MENU ──
+function toggleMenu() {
+  document.getElementById('mobile-menu').classList.toggle('open');
+}
+
+// ── FORM ──
+function submitForm() {
+  let ok = true;
+  const name  = document.getElementById('f-name');
+  const phone = document.getElementById('f-phone');
+  const email = document.getElementById('f-email');
+  const type  = document.getElementById('f-type');
+  const consent = document.getElementById('f-consent');
+
+  const setErr = (id, show) => {
+    document.getElementById('err-' + id).style.display = show ? 'block' : 'none';
+  };
+
+  if (!name.value.trim())  { setErr('name',true);  ok=false; } else { setErr('name',false); }
+  if (!phone.value.trim()) { setErr('phone',true); ok=false; } else { setErr('phone',false); }
+
+  const emailRx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRx.test(email.value)) { setErr('email',true); ok=false; } else { setErr('email',false); }
+
+  if (!type.value) { setErr('type',true); ok=false; } else { setErr('type',false); }
+
+  if (!consent.checked) {
+    alert(translations[currentLang]['consent_alert'] || 'Bitte stimmen Sie der Datenschutzerklärung zu.');
+    ok = false;
+  }
+
+  if (ok) {
+    document.getElementById('inquiry-form').style.opacity = '0.3';
+    document.getElementById('inquiry-form').style.pointerEvents = 'none';
+    document.getElementById('form-success').classList.add('show');
+    document.getElementById('form-success').scrollIntoView({ behavior:'smooth', block:'center' });
+  }
+}
+
+// ── I18N ──
+let currentLang = 'de';
+
+const translations = {
+  de: {
+    hero_tag: 'Bern, Schweiz · Event Catering',
+    hero_sub: 'Hochzeiten, private Feiern, Festivals und Street-Food-Stände – wir bringen Gastfreundschaft, Qualität und Verlässlichkeit an Ihren Anlass.',
+    hero_btn1: 'Angebot anfragen',
+    hero_btn2: 'Unsere Leistungen',
+    strip1_title:'Hochzeiten', strip1_sub:'Planung & Catering',
+    strip2_title:'Catering',   strip2_sub:'Türkisch & International',
+    strip3_title:'Street Food',strip3_sub:'Festivals & Events',
+    strip4_title:'Event Support',strip4_sub:'Personal & Koordination',
+    svc_label:'Leistungen', svc_h2:'Was wir für Sie tun',
+    svc_sub:'Von der intimen Familienfeier bis zum Grossevent – wir planen individuell und verlässlich.',
+    svc1_title:'Hochzeiten & Private Events',
+    svc1_desc:'Maßgeschneiderte Menüs, Servis-Personal und vollständige Veranstaltungskoordination für Ihren besonderen Tag.',
+    svc2_title:'Catering Services',
+    svc2_desc:'Türkische und internationale Küche, Buffets, warme Speisen und individuelle Menügestaltung.',
+    svc3_title:'Street Food & Festival',
+    svc3_desc:'Döner, Grill und Street-Food-Stände für Festivals, Kulturevents und Sportveranstaltungen.',
+    svc_more:'Mehr erfahren →',
+    wed_label:'Hochzeiten', wed_h2:'Ihr schönster Tag – perfekt organisiert',
+    wed_p:'Jede Hochzeit ist einzigartig. Wir hören zuerst zu, planen sorgfältig und begleiten Sie vom ersten Gespräch bis zum letzten Tanz.',
+    wf1:'Individuelle Hochzeitsmenüs', wf2:'Türkische und europäische Küche',
+    wf3:'Professionelles Servis-Personal', wf4:'Tischaufbau und Dekoration',
+    wf5:'Gästeempfang und Ablaufkoordination',
+    wed_btn:'Zur Hochzeitsseite',
+    cat_label:'Catering', cat_h2:'Kulinarik, die verbindet',
+    cat_sub:'Türkisch, international, vegetarisch, Halal – wir passen uns Ihren Gästen an.',
+    ctile1:'Warme Speisen', ctile2:'Türkische Küche', ctile3:'Desserts', ctile4:'Buffet-Service',
+    cinfo_h:'Flexible Menüs',
+    cinfo_p:'Buffet, à la carte oder individuelle Zusammenstellung – wir erstellen Ihr Menü nach Ihren Wünschen.',
+    sf_label:'Street Food', sf_h2:'Festival-Stände & Outdoor-Events',
+    sf_sub:'Döner, Grill und Street-Food-Erlebnisse für jede Grösse.',
+    sfc1_h:'Döner & Grill', sfc1_p:'Frisch zubereiteter Döner und Grillspezialitäten direkt am Stand.',
+    sfc2_h:'Festival-Catering', sfc2_p:'Kompletter Stand-Service für Kulturfestivals und Stadtfeste.',
+    sfc3_h:'Sportevents', sfc3_p:'Schnelle, hochwertige Verpflegung für Sport- und Freizeitveranstaltungen.',
+    sfc4_h:'Mobile Küche', sfc4_p:'Vollausgestatteter mobiler Küchenbetrieb – unabhängig vom Standort.',
+    sf_btn:'Mehr zu Street Food',
+    mosaic_label:'Galerie', mosaic_h2:'Eindrücke', mosaic_btn:'Alle Fotos ansehen',
+    why_label:'Warum wir', why_h2:'Flexibel. Verlässlich. Herzlich.',
+    why_sub:'Unser Team verbindet Gastfreundschaft, kulturelle Vielfalt und professionelle Eventkoordination.',
+    why1_h:'Bern ansässig', why1_p:'Wir kennen die Region und sind für ausgewählte Anlässe in der ganzen Schweiz verfügbar.',
+    why2_h:'Kulturelle Vielfalt', why2_p:'Mehrsprachiges Team mit Erfahrung in türkischen, arabischen und europäischen Feiern.',
+    why3_h:'Individuelle Menüs', why3_p:'Türkisch, international, vegetarisch, Halal – wir passen das Menü an Ihre Gäste an.',
+    why4_h:'Kein Standardpaket', why4_p:'Jedes Angebot wird individuell nach Ihren Anforderungen erstellt – transparent und fair.',
+    why5_h:'Transparente Preise', why5_p:'Klare Kalkulation, keine versteckten Kosten. Wir besprechen alles offen im Vorfeld.',
+    why6_h:'Erfahrenes Team', why6_p:'Hochzeiten, Festivals und Firmenfeiern – wir haben Erfahrung in verschiedensten Formaten.',
+    how_label:'Ablauf', how_h2:'So einfach geht\'s',
+    how1_h:'Kontakt aufnehmen', how1_p:'Datum, Ort, Gästezahl und Wünsche – per Formular, E-Mail oder Telefon.',
+    how2_h:'Angebot erhalten', how2_p:'Individuelles Angebot mit Menü, Personal und Koordination – transparent kalkuliert.',
+    how3_h:'Entspannt geniessen', how3_p:'Am Eventtag übernehmen wir alles – von der Anlieferung bis zum Abschluss.',
+    cta_h:'Planen Sie eine Hochzeit oder ein Event?',
+    cta_p:'Erzählen Sie uns von Ihrem Anlass. Wir melden uns innerhalb von 48 Stunden mit einem individuellen Angebot.',
+    cta_btn:'Angebot anfragen',
+    footer_desc:'Professionelles Event-Catering und Organisationsservice aus Bern. Hochzeiten, Feiern, Festivals und Street-Food-Stände in der ganzen Schweiz.',
+    footer_nav:'Navigation', footer_svc:'Leistungen', footer_contact:'Kontakt',
+    nav_home:'Home', nav_wed:'Hochzeiten', nav_cat:'Catering',
+    nav_sf:'Street Food', nav_gal:'Galerie', nav_about:'Über uns',
+    fsvc1:'Hochzeits-Catering', fsvc2:'Event-Catering', fsvc3:'Street Food Stände',
+    fsvc4:'Servis-Personal', fsvc5:'Event-Koordination',
+    footer_cta:'Angebot anfragen →',
+    f_imp:'Impressum', f_priv:'Datenschutz', f_con:'Kontakt',
+    // form page
+    form_h1:'Angebot anfragen',
+    form_sub_h:'Erzählen Sie uns von Ihrem Anlass',
+    form_sub_p:'Wir melden uns innerhalb von 48 Stunden mit einem individuellen Angebot. Felder mit * sind Pflichtfelder.',
+    f_name:'Name *', f_phone:'Telefon *', f_email:'E-Mail *',
+    f_type:'Art der Veranstaltung *', f_type_ph:'Bitte wählen',
+    ft1:'Hochzeit', ft2:'Private Feier', ft3:'Firmenanlass',
+    ft4:'Festival / Stand', ft5:'Nur Catering', ft6:'Anderes',
+    f_date:'Datum der Veranstaltung', f_loc:'Veranstaltungsort',
+    f_guests:'Anzahl Gäste (ungefähr)',
+    f_svc:'Benötigte Leistungen', f_svc_ph:'Bitte wählen',
+    fs1:'Catering + Personal', fs2:'Nur Catering', fs3:'Nur Personal',
+    fs4:'Street Food Stand', fs5:'Vollservice inkl. Koordination',
+    f_msg:'Ihre Nachricht',
+    f_consent_text:'Ich stimme zu, dass Antiochia Event Catering mich bezüglich meiner Anfrage kontaktiert. Meine Daten werden ausschliesslich zur Vorbereitung und Beantwortung meiner Anfrage verwendet.',
+    f_submit:'Anfrage absenden →',
+    f_success:'✓ Vielen Dank für Ihre Anfrage. Wir melden uns innerhalb von 48 Stunden bei Ihnen.',
+    e_name:'Bitte Name eingeben', e_phone:'Bitte Telefon eingeben',
+    e_email:'Bitte gültige E-Mail eingeben', e_type:'Bitte Veranstaltungsart wählen',
+    consent_alert:'Bitte stimmen Sie der Datenschutzerklärung zu.',
+    // weddings page
+    wp_h1:'Ihr schönster Tag, perfekt inszeniert',
+    wp_hero_p:'Von der Menüplanung bis zur Koordination am Eventtag – wir begleiten Sie durch jeden Schritt.',
+    wp_s1_h:'Vollständiger Hochzeitsservice',
+    wp_s1_p:'Jede Hochzeit ist einzigartig – und genau so behandeln wir sie. Wir starten mit einem persönlichen Gespräch und erstellen ein massgeschneidertes Angebot.',
+    wp_s2_h:'Kulinarische Vielfalt',
+    wp_s2_p:'Türkische Traditionen mit internationalen Einflüssen – immer frisch zubereitet. Halal auf Anfrage.',
+    wp_s3_h:'Private Feiern aller Art',
+    wp_s3_p:'Neben Hochzeiten begleiten wir Verlobungen, Geburtstage, Familientreffen und interkulturelle Feiern.',
+    wp_sidebar_h:'Was ist inbegriffen?',
+    wp_sb1:'Individuelle Menüplanung', wp_sb2:'Türkische & internationale Küche',
+    wp_sb3:'Professionelles Servis-Personal', wp_sb4:'Tischaufbau & Geschirr',
+    wp_sb5:'Dekorationsunterstützung', wp_sb6:'Gästeempfang',
+    wp_sb7:'Ablaufkoordination', wp_sb8:'Parkplatz-Management',
+    wp_sb9:'Halal auf Anfrage', wp_sb10:'Kein Schweinefleisch auf Anfrage',
+    wp_cta:'Angebot anfragen',
+    // catering
+    cp_h1:'Kulinarik, die Menschen verbindet',
+    cp_hero_p:'Frische Zutaten, liebevolle Zubereitung und flexible Menüs für jeden Anlass.',
+    cp_s1_h:'Türkische und internationale Küche',
+    cp_s1_p:'Warme Gerichte, Buffets, Mezze, Grillspezialitäten und Desserts – alles frisch zubereitet.',
+    cp_s2_h:'Buffet oder à la Carte?',
+    cp_s2_p:'Wir bieten Buffet-Service, gesetzte Menüs und Fingerfood-Varianten an.',
+    cp_sidebar_h:'Menüoptionen',
+    cp_sb1:'Warme türkische Speisen', cp_sb2:'Europäische Gerichte',
+    cp_sb3:'Mezze & Vorspeisen', cp_sb4:'Grillgerichte', cp_sb5:'Offenes Buffet',
+    cp_sb6:'Fingerfood', cp_sb7:'Vegetarische Optionen',
+    cp_sb8:'Halal auf Anfrage', cp_sb9:'Kein Schweinefleisch auf Anfrage', cp_sb10:'Desserts & Süsses',
+    // street food
+    sfp_h1:'Döner, Grill & Street Food',
+    sfp_hero_p:'Mobile Verpflegungsstände für Festivals, Stadtfeste, Sportevents und Kulturveranstaltungen.',
+    sfp_s1_h:'Professionelle Standbetreuung',
+    sfp_s1_p:'Ob kleines Stadtfest oder grosse Kulturveranstaltung – wir bringen unsere mobile Küche zu Ihnen.',
+    sfp_sidebar_h:'Unser Angebot',
+    sfp_sb1:'Döner & Grillspezialitäten', sfp_sb2:'Kompletter Standaufbau',
+    sfp_sb3:'Eigene Ausrüstung', sfp_sb4:'Erfahrenes Personal',
+    sfp_sb5:'Kulturfestivals', sfp_sb6:'Stadtfeste',
+    sfp_sb7:'Sportveranstaltungen', sfp_sb8:'Private Outdoor-Events',
+    // about
+    ab_h1:'Wir sind Antiochia',
+    ab_s1_h:'Gastfreundschaft ist unsere Wurzel',
+    ab_s1_p1:'Antiochia – der antike Name für Antakya – steht seit Jahrtausenden für Begegnung und Gastfreundschaft.',
+    ab_s1_p2:'Unser Team ist in Bern verwurzelt und bringt türkisch-anatolische Kochkunst mit Schweizer Präzision zusammen.',
+    ab_s1_p3:'Wir machen keine falschen Versprechen. Wir liefern, was wir zusagen – pünktlich, sorgfältig und mit echtem Engagement.',
+    abv1_h:'Verlässlichkeit', abv1_p:'Wir halten, was wir versprechen. Pünktlich, sorgfältig, professionell.',
+    abv2_h:'Qualität', abv2_p:'Frische Zutaten, liebevolle Zubereitung und hohe Servicestandards.',
+    abv3_h:'Gastfreundschaft', abv3_p:'Jeder Gast verdient ein warmes Lächeln und aufmerksamen Service.',
+    abv4_h:'Flexibilität', abv4_p:'Kein Standard-Paket – jedes Angebot wird individuell zugeschnitten.',
+    // gallery
+    gal_h1:'Eindrücke aus unserer Arbeit',
+    gal_note:'Unsere Galerie wächst mit kommenden Veranstaltungen. Wir teilen lieber echte Eindrücke aus unserer Arbeit.',
+    // contact
+    con_h1:'Sprechen Sie uns an',
+    con_sub_h:'Wir freuen uns auf Ihre Nachricht',
+    con_loc_l:'Standort', con_tel_l:'Telefon', con_lang_l:'Sprachen',
+    con_resp_l:'Antwortzeit', con_resp_v:'Innerhalb von 48 Stunden',
+    con_cta:'Angebot anfragen →',
+  },
+  en: {
+    hero_tag: 'Bern, Switzerland · Event Catering',
+    hero_sub: 'Weddings, private celebrations, festivals and street food stands — we bring hospitality, quality and reliability to your event.',
+    hero_btn1:'Request an Offer', hero_btn2:'Our Services',
+    strip1_title:'Weddings', strip1_sub:'Planning & Catering',
+    strip2_title:'Catering', strip2_sub:'Turkish & International',
+    strip3_title:'Street Food', strip3_sub:'Festivals & Events',
+    strip4_title:'Event Support', strip4_sub:'Staff & Coordination',
+    svc_label:'Services', svc_h2:'What we do for you',
+    svc_sub:'From intimate family celebrations to large-scale events — we plan individually and reliably.',
+    svc1_title:'Weddings & Private Events',
+    svc1_desc:'Tailored menus, service staff and full event coordination for your special day.',
+    svc2_title:'Catering Services',
+    svc2_desc:'Turkish and international cuisine, buffets, hot dishes and individual menu design.',
+    svc3_title:'Street Food & Festival',
+    svc3_desc:'Döner, grill and street food stands for festivals, cultural events and sports occasions.',
+    svc_more:'Learn more →',
+    wed_label:'Weddings', wed_h2:'Your best day — perfectly organised',
+    wed_p:'Every wedding is unique. We listen first, plan carefully and accompany you from the first conversation to the last dance.',
+    wf1:'Individual wedding menus', wf2:'Turkish and European cuisine',
+    wf3:'Professional service staff', wf4:'Table setup and decoration',
+    wf5:'Guest reception and event coordination',
+    wed_btn:'Go to Wedding Page',
+    cat_label:'Catering', cat_h2:'Cuisine that connects',
+    cat_sub:'Turkish, international, vegetarian, Halal — we adapt to your guests.',
+    ctile1:'Hot Dishes', ctile2:'Turkish Cuisine', ctile3:'Desserts', ctile4:'Buffet Service',
+    cinfo_h:'Flexible Menus',
+    cinfo_p:'Buffet, à la carte or custom composition — we create your menu according to your wishes.',
+    sf_label:'Street Food', sf_h2:'Festival Stands & Outdoor Events',
+    sf_sub:'Döner, grill and street food experiences of every size.',
+    sfc1_h:'Döner & Grill', sfc1_p:'Freshly prepared döner and grill specialties at the stand.',
+    sfc2_h:'Festival Catering', sfc2_p:'Complete stand service for cultural festivals and city events.',
+    sfc3_h:'Sports Events', sfc3_p:'Fast, high-quality catering for sports and leisure events.',
+    sfc4_h:'Mobile Kitchen', sfc4_p:'Fully equipped mobile kitchen — independent of location.',
+    sf_btn:'More on Street Food',
+    mosaic_label:'Gallery', mosaic_h2:'Impressions', mosaic_btn:'View all photos',
+    why_label:'Why us', why_h2:'Flexible. Reliable. Warm.',
+    why_sub:'Our team combines hospitality, cultural diversity and professional event coordination.',
+    why1_h:'Based in Bern', why1_p:'We know the region and are available for selected events throughout Switzerland.',
+    why2_h:'Cultural Diversity', why2_p:'Multilingual team with experience in Turkish, Arabic and European celebrations.',
+    why3_h:'Individual Menus', why3_p:'Turkish, international, vegetarian, Halal — we adapt the menu to your guests.',
+    why4_h:'No Standard Package', why4_p:'Every offer is created individually according to your requirements.',
+    why5_h:'Transparent Pricing', why5_p:'Clear calculation, no hidden costs. We discuss everything openly in advance.',
+    why6_h:'Experienced Team', why6_p:'Weddings, festivals and corporate events — experience across all formats.',
+    how_label:'Process', how_h2:'How it works',
+    how1_h:'Get in touch', how1_p:'Date, location, guest count and wishes — by form, email or phone.',
+    how2_h:'Receive your offer', how2_p:'Individual offer with menu, staff and coordination — transparently calculated.',
+    how3_h:'Enjoy your event', how3_p:'On event day we handle everything — from delivery to close.',
+    cta_h:'Planning a wedding or event?',
+    cta_p:'Tell us about your occasion. We will get back to you within 48 hours with an individual offer.',
+    cta_btn:'Request an Offer',
+    footer_desc:'Professional event catering and organisation service from Bern. Weddings, celebrations, festivals and street food stands across Switzerland.',
+    footer_nav:'Navigation', footer_svc:'Services', footer_contact:'Contact',
+    nav_home:'Home', nav_wed:'Weddings', nav_cat:'Catering',
+    nav_sf:'Street Food', nav_gal:'Gallery', nav_about:'About us',
+    fsvc1:'Wedding Catering', fsvc2:'Event Catering', fsvc3:'Street Food Stands',
+    fsvc4:'Service Staff', fsvc5:'Event Coordination',
+    footer_cta:'Request an Offer →',
+    f_imp:'Imprint', f_priv:'Privacy', f_con:'Contact',
+    form_h1:'Request an Offer',
+    form_sub_h:'Tell us about your event',
+    form_sub_p:'We will get back to you within 48 hours. Fields marked * are required.',
+    f_name:'Name *', f_phone:'Phone *', f_email:'Email *',
+    f_type:'Event Type *', f_type_ph:'Please select',
+    ft1:'Wedding', ft2:'Private Party', ft3:'Corporate Event',
+    ft4:'Festival / Stand', ft5:'Catering Only', ft6:'Other',
+    f_date:'Event Date', f_loc:'Event Location',
+    f_guests:'Number of Guests (approx.)',
+    f_svc:'Services Needed', f_svc_ph:'Please select',
+    fs1:'Catering + Staff', fs2:'Catering Only', fs3:'Staff Only',
+    fs4:'Street Food Stand', fs5:'Full Service incl. Coordination',
+    f_msg:'Your Message',
+    f_consent_text:'I agree that Antiochia Event Catering may contact me regarding my inquiry. My information will only be used to prepare and respond to my request.',
+    f_submit:'Send Inquiry →',
+    f_success:'✓ Thank you for your inquiry. We will get back to you within 48 hours.',
+    e_name:'Please enter your name', e_phone:'Please enter your phone',
+    e_email:'Please enter a valid email', e_type:'Please select event type',
+    consent_alert:'Please agree to the privacy policy.',
+    wp_h1:'Your best day, perfectly staged',
+    wp_hero_p:'From menu planning to coordination on event day — we accompany you through every step.',
+    wp_s1_h:'Complete Wedding Service',
+    wp_s1_p:'Every wedding is unique — and that is exactly how we treat it. We start with a personal conversation and create a tailored offer.',
+    wp_s2_h:'Culinary Variety',
+    wp_s2_p:'Turkish traditions with international influences — always freshly prepared. Halal available on request.',
+    wp_s3_h:'Private Celebrations of All Kinds',
+    wp_s3_p:'Beyond weddings we also support engagements, birthdays, family gatherings and intercultural celebrations.',
+    wp_sidebar_h:'What is included?',
+    wp_sb1:'Individual menu planning', wp_sb2:'Turkish & international cuisine',
+    wp_sb3:'Professional service staff', wp_sb4:'Table setup & tableware',
+    wp_sb5:'Decoration support', wp_sb6:'Guest reception',
+    wp_sb7:'Event flow coordination', wp_sb8:'Parking management',
+    wp_sb9:'Halal on request', wp_sb10:'No pork on request',
+    wp_cta:'Request an Offer',
+    cp_h1:'Cuisine that connects people',
+    cp_hero_p:'Fresh ingredients, careful preparation and flexible menus for every occasion.',
+    cp_s1_h:'Turkish and International Cuisine',
+    cp_s1_p:'Hot dishes, buffets, mezze, grill specialties and desserts — always freshly prepared.',
+    cp_s2_h:'Buffet or à la Carte?',
+    cp_s2_p:'We offer buffet service, set menus and finger food options.',
+    cp_sidebar_h:'Menu Options',
+    cp_sb1:'Hot Turkish dishes', cp_sb2:'European dishes',
+    cp_sb3:'Mezze & starters', cp_sb4:'Grilled dishes', cp_sb5:'Open buffet',
+    cp_sb6:'Finger food', cp_sb7:'Vegetarian options',
+    cp_sb8:'Halal on request', cp_sb9:'No pork on request', cp_sb10:'Desserts & sweets',
+    sfp_h1:'Döner, Grill & Street Food',
+    sfp_hero_p:'Mobile catering stands for festivals, city events, sports occasions and cultural events.',
+    sfp_s1_h:'Professional Stand Operation',
+    sfp_s1_p:'Whether a small city fair or large cultural event — we bring our mobile kitchen to your location.',
+    sfp_sidebar_h:'Our Offering',
+    sfp_sb1:'Döner & grill specialties', sfp_sb2:'Complete stand setup',
+    sfp_sb3:'Own equipment', sfp_sb4:'Experienced staff',
+    sfp_sb5:'Cultural festivals', sfp_sb6:'City events',
+    sfp_sb7:'Sports events', sfp_sb8:'Private outdoor events',
+    ab_h1:'We are Antiochia',
+    ab_s1_h:'Hospitality is our root',
+    ab_s1_p1:'Antiochia — the ancient name for Antakya — has stood for encounter and hospitality for millennia.',
+    ab_s1_p2:'Our team is rooted in Bern, bringing Turkish-Anatolian culinary art together with Swiss precision.',
+    ab_s1_p3:'We make no false promises. We deliver what we commit to — on time and with genuine dedication.',
+    abv1_h:'Reliability', abv1_p:'We keep our promises. On time, careful, professional.',
+    abv2_h:'Quality', abv2_p:'Fresh ingredients, careful preparation and high service standards.',
+    abv3_h:'Hospitality', abv3_p:'Every guest deserves a warm smile and attentive service.',
+    abv4_h:'Flexibility', abv4_p:'No standard package — every offer is individually tailored to your needs.',
+    gal_h1:'Impressions from our work',
+    gal_note:'Our gallery will grow with upcoming events. We prefer to share real impressions from our work.',
+    con_h1:'Get in touch',
+    con_sub_h:'We look forward to hearing from you',
+    con_loc_l:'Location', con_tel_l:'Phone', con_lang_l:'Languages',
+    con_resp_l:'Response time', con_resp_v:'Within 48 hours',
+    con_cta:'Request an Offer →',
+  },
+  tr: {
+    hero_tag: 'Bern, İsviçre · Etkinlik Catering',
+    hero_sub: 'Düğünler, özel kutlamalar, festivaller ve street food standları — etkinliğinize misafirperverlik, kalite ve güvenilirlik getiriyoruz.',
+    hero_btn1:'Teklif Al', hero_btn2:'Hizmetlerimiz',
+    strip1_title:'Düğünler', strip1_sub:'Planlama & Catering',
+    strip2_title:'Catering', strip2_sub:'Türk & Uluslararası',
+    strip3_title:'Street Food', strip3_sub:'Festivaller & Etkinlikler',
+    strip4_title:'Etkinlik Desteği', strip4_sub:'Personel & Koordinasyon',
+    svc_label:'Hizmetler', svc_h2:'Sizin için neler yapıyoruz',
+    svc_sub:'Küçük aile kutlamasından büyük organizasyona — bireysel ve güvenilir planlama.',
+    svc1_title:'Düğünler & Özel Etkinlikler',
+    svc1_desc:'Özel gününüz için kişisel menüler, servis personeli ve tam etkinlik koordinasyonu.',
+    svc2_title:'Catering Hizmetleri',
+    svc2_desc:'Türk ve uluslararası mutfak, büfe, sıcak yemekler ve bireysel menü tasarımı.',
+    svc3_title:'Street Food & Festival',
+    svc3_desc:'Festivaller, kültürel etkinlikler ve spor organizasyonları için döner, ızgara ve street food standları.',
+    svc_more:'Daha fazla →',
+    wed_label:'Düğünler', wed_h2:'En güzel gününüz — mükemmel organize edilmiş',
+    wed_p:'Her düğün eşsizdir. Önce dinler, sonra dikkatlice planlar ve ilk görüşmeden son dansa kadar yanınızda oluruz.',
+    wf1:'Kişisel düğün menüleri', wf2:'Türk ve Avrupa mutfağı',
+    wf3:'Profesyonel servis personeli', wf4:'Masa düzeni ve dekorasyon',
+    wf5:'Misafir karşılama ve etkinlik koordinasyonu',
+    wed_btn:'Düğün Sayfasına Git',
+    cat_label:'Catering', cat_h2:'Mutfak, insanları birleştirir',
+    cat_sub:'Türk, uluslararası, vejetaryen, Helal — misafirlerinize göre uyarlanır.',
+    ctile1:'Sıcak Yemekler', ctile2:'Türk Mutfağı', ctile3:'Tatlılar', ctile4:'Büfe Hizmeti',
+    cinfo_h:'Esnek Menüler',
+    cinfo_p:'Büfe, à la carte veya özel kompozisyon — menünüzü dileklerinize göre hazırlıyoruz.',
+    sf_label:'Street Food', sf_h2:'Festival Standları & Açık Hava Etkinlikleri',
+    sf_sub:'Her büyüklük için döner, ızgara ve street food deneyimleri.',
+    sfc1_h:'Döner & Izgara', sfc1_p:'Stantta taze hazırlanmış döner ve ızgara lezzetleri.',
+    sfc2_h:'Festival Catering', sfc2_p:'Kültür festivalleri ve şehir şenlikleri için tam stand hizmeti.',
+    sfc3_h:'Spor Etkinlikleri', sfc3_p:'Spor ve eğlence etkinlikleri için hızlı, kaliteli ikram.',
+    sfc4_h:'Mobil Mutfak', sfc4_p:'Konumdan bağımsız, tam donanımlı mobil mutfak operasyonu.',
+    sf_btn:'Street Food Hakkında Daha Fazla',
+    mosaic_label:'Galeri', mosaic_h2:'İzlenimler', mosaic_btn:'Tüm fotoğrafları gör',
+    why_label:'Neden Biz', why_h2:'Esnek. Güvenilir. Samimi.',
+    why_sub:'Ekibimiz misafirperverliği, kültürel çeşitliliği ve profesyonel etkinlik koordinasyonunu bir araya getiriyor.',
+    why1_h:'Bern Merkezli', why1_p:'Bölgeyi tanıyoruz ve İsviçre genelinde seçili etkinlikler için hizmet veriyoruz.',
+    why2_h:'Kültürel Çeşitlilik', why2_p:'Türk, Arap ve Avrupa kutlamalarında deneyimli çok dilli ekip.',
+    why3_h:'Kişisel Menüler', why3_p:'Türk, uluslararası, vejetaryen, Helal — menüyü misafirlerinize göre uyarlıyoruz.',
+    why4_h:'Standart Paket Yok', why4_p:'Her teklif bireysel olarak gereksinimlerinize göre hazırlanır.',
+    why5_h:'Şeffaf Fiyatlar', why5_p:'Net hesaplama, gizli maliyet yok. Her şeyi önceden açıkça konuşuruz.',
+    why6_h:'Deneyimli Ekip', why6_p:'Düğünler, festivaller ve kurumsal etkinlikler — her formatta deneyim.',
+    how_label:'Süreç', how_h2:'Nasıl çalışıyoruz',
+    how1_h:'İletişime geçin', how1_p:'Tarih, mekan, misafir sayısı ve istekler — form, e-posta veya telefonla.',
+    how2_h:'Teklifinizi alın', how2_p:'Menü, personel ve koordinasyon içeren bireysel teklif — şeffaf hesaplama.',
+    how3_h:'Keyfini çıkarın', how3_p:'Etkinlik günü teslimattan kapanışa her şeyi biz üstleniyoruz.',
+    cta_h:'Bir düğün veya etkinlik mi planlıyorsunuz?',
+    cta_p:'Organizasyonunuzu bize anlatın. 48 saat içinde bireysel teklifimizle geri döneceğiz.',
+    cta_btn:'Teklif Al',
+    footer_desc:"Bern'den profesyonel etkinlik catering ve organizasyon hizmeti. İsviçre genelinde düğünler, kutlamalar, festivaller ve street food standları.",
+    footer_nav:'Navigasyon', footer_svc:'Hizmetler', footer_contact:'İletişim',
+    nav_home:'Ana Sayfa', nav_wed:'Düğünler', nav_cat:'Catering',
+    nav_sf:'Street Food', nav_gal:'Galeri', nav_about:'Hakkımızda',
+    fsvc1:'Düğün Catering', fsvc2:'Etkinlik Catering', fsvc3:'Street Food Standları',
+    fsvc4:'Servis Personeli', fsvc5:'Etkinlik Koordinasyonu',
+    footer_cta:'Teklif Al →',
+    f_imp:'Künye', f_priv:'Gizlilik', f_con:'İletişim',
+    form_h1:'Teklif Al',
+    form_sub_h:'Etkinliğinizi bize anlatın',
+    form_sub_p:'48 saat içinde bireysel teklifle geri döneceğiz. * ile işaretli alanlar zorunludur.',
+    f_name:'Ad Soyad *', f_phone:'Telefon *', f_email:'E-Posta *',
+    f_type:'Etkinlik Türü *', f_type_ph:'Lütfen seçin',
+    ft1:'Düğün', ft2:'Özel Kutlama', ft3:'Kurumsal Etkinlik',
+    ft4:'Festival / Stand', ft5:'Yalnızca Catering', ft6:'Diğer',
+    f_date:'Etkinlik Tarihi', f_loc:'Etkinlik Yeri',
+    f_guests:'Misafir Sayısı (yaklaşık)',
+    f_svc:'Gerekli Hizmetler', f_svc_ph:'Lütfen seçin',
+    fs1:'Catering + Personel', fs2:'Yalnızca Catering', fs3:'Yalnızca Personel',
+    fs4:'Street Food Standı', fs5:'Koordinasyon Dahil Tam Hizmet',
+    f_msg:'Mesajınız',
+    f_consent_text:"Antiochia Event Catering'in talebim hakkında benimle iletişime geçmesini kabul ediyorum. Bilgilerim yalnızca talebimin hazırlanması ve yanıtlanması amacıyla kullanılacaktır.",
+    f_submit:'Talebi Gönder →',
+    f_success:'✓ Talebiniz için teşekkürler. 48 saat içinde sizinle iletişime geçeceğiz.',
+    e_name:'Lütfen adınızı girin', e_phone:'Lütfen telefon girin',
+    e_email:'Lütfen geçerli e-posta girin', e_type:'Lütfen etkinlik türünü seçin',
+    consent_alert:'Lütfen gizlilik politikasını kabul edin.',
+    wp_h1:'En güzel gününüz, mükemmel sahnelendi',
+    wp_hero_p:'Menü planlamasından etkinlik günü koordinasyonuna — her adımda yanınızdayız.',
+    wp_s1_h:'Tam Kapsamlı Düğün Hizmeti',
+    wp_s1_p:'Her düğün eşsizdir — ve biz onu tam öyle değerlendiriyoruz. Kişisel bir görüşmeyle başlıyoruz.',
+    wp_s2_h:'Mutfak Çeşitliliği',
+    wp_s2_p:'Türk gelenekleri uluslararası etkilerle — her zaman taze hazırlanmış. Helal talep üzerine.',
+    wp_s3_h:'Her Türlü Özel Kutlama',
+    wp_s3_p:'Düğünlerin yanı sıra nişanlar, doğum günleri, aile toplantıları ve kültürlerarası kutlamalara da destek oluyoruz.',
+    wp_sidebar_h:'Neler dahil?',
+    wp_sb1:'Bireysel menü planlaması', wp_sb2:'Türk & uluslararası mutfak',
+    wp_sb3:'Profesyonel servis personeli', wp_sb4:'Masa düzeni & tabak takımı',
+    wp_sb5:'Dekorasyon desteği', wp_sb6:'Misafir karşılama',
+    wp_sb7:'Etkinlik akışı koordinasyonu', wp_sb8:'Otopark yönetimi',
+    wp_sb9:'Helal talep üzerine', wp_sb10:'Domuz eti yok talep üzerine',
+    wp_cta:'Teklif Al',
+    cp_h1:'İnsanları birleştiren mutfak',
+    cp_hero_p:'Taze malzemeler, özenli hazırlık ve her etkinlik için esnek menüler.',
+    cp_s1_h:'Türk ve Uluslararası Mutfak',
+    cp_s1_p:'Sıcak yemekler, büfe, meze, ızgara ve tatlılar — her zaman taze.',
+    cp_s2_h:'Büfe mi, À la Carte mi?',
+    cp_s2_p:'Büfe servisi, sabit menüler ve parmak yiyecek seçenekleri sunuyoruz.',
+    cp_sidebar_h:'Menü Seçenekleri',
+    cp_sb1:'Sıcak Türk yemekleri', cp_sb2:'Avrupa yemekleri',
+    cp_sb3:'Meze & başlangıçlar', cp_sb4:'Izgaralar', cp_sb5:'Açık büfe',
+    cp_sb6:'Parmak yiyecek', cp_sb7:'Vejetaryen seçenekler',
+    cp_sb8:'Helal talep üzerine', cp_sb9:'Domuz eti yok talep üzerine', cp_sb10:'Tatlılar',
+    sfp_h1:'Döner, Izgara & Street Food',
+    sfp_hero_p:'Festivaller, şehir şenlikleri, spor etkinlikleri ve kültürel organizasyonlar için mobil catering standları.',
+    sfp_s1_h:'Profesyonel Stand Operasyonu',
+    sfp_s1_p:'Küçük şehir şenliğinden büyük kültür etkinliğine — mobil mutfağımızı size getiriyoruz.',
+    sfp_sidebar_h:'Teklifimiz',
+    sfp_sb1:'Döner & ızgara lezzetleri', sfp_sb2:'Tam stand kurulumu',
+    sfp_sb3:'Kendi ekipmanımız', sfp_sb4:'Deneyimli personel',
+    sfp_sb5:'Kültür festivalleri', sfp_sb6:'Şehir şenlikleri',
+    sfp_sb7:'Spor etkinlikleri', sfp_sb8:'Açık hava özel etkinlikleri',
+    ab_h1:"Biz Antiochia'yız",
+    ab_s1_h:'Misafirperverlik bizim köküdür',
+    ab_s1_p1:"Antiochia — Antakya'nın antik adı — binlerce yıldır buluşma ve misafirperverlik demektir.",
+    ab_s1_p2:"Ekibimiz Bern'de kök salmış olup Türk-Anadolu mutfak sanatını İsviçre hassasiyetiyle buluşturuyor.",
+    ab_s1_p3:'Yanlış vaatler vermiyoruz. Taahhüt ettiğimizi teslim ediyoruz — zamanında ve gerçek bir bağlılıkla.',
+    abv1_h:'Güvenilirlik', abv1_p:'Sözümüzü tutuyoruz. Zamanında, özenli, profesyonel.',
+    abv2_h:'Kalite', abv2_p:'Taze malzemeler, özenli hazırlık ve yüksek hizmet standartları.',
+    abv3_h:'Misafirperverlik', abv3_p:'Her misafir sıcak bir gülümseme ve dikkatli hizmet hak ediyor.',
+    abv4_h:'Esneklik', abv4_p:'Standart paket yok — her teklif bireysel olarak ihtiyaçlarınıza göre şekillendirilir.',
+    gal_h1:'Çalışmalarımızdan izlenimler',
+    gal_note:'Galerimiz yaklaşan organizasyonlarımızla birlikte büyüyecek. Gerçek işlerimizden kareler paylaşmayı tercih ediyoruz.',
+    con_h1:'Bizimle iletişime geçin',
+    con_sub_h:'Mesajınızı bekliyoruz',
+    con_loc_l:'Konum', con_tel_l:'Telefon', con_lang_l:'Diller',
+    con_resp_l:'Yanıt süresi', con_resp_v:'48 saat içinde',
+    con_cta:'Teklif Al →',
+  }
+};
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.nav-lang button').forEach(b => {
+    b.classList.toggle('active', b.textContent.toLowerCase() === lang);
+  });
+  applyLang();
+}
+
+function applyLang() {
+  const t = translations[currentLang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) el.textContent = t[key];
+  });
+}
+
+// Init
+applyLang();
+</script>
+</body>
+</html>
